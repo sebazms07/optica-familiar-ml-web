@@ -128,3 +128,14 @@ Reglas:
 - Al presionar un botón: `scale(.97)` en 160 ms.
 - El revelado `.rv` queda de forma provisional y se revisa en la Fase 4.
 - Con `prefers-reduced-motion` se desactivan el revelado, el scroll suave y las transiciones de botón.
+
+## Momento de scroll (Fase 3)
+
+Es un solo momento, y sin secuestrar el scroll: en «Contigo hasta el último ajuste», una línea coral une los cuatro pasos a medida que se baja.
+
+- Cada número se rellena de coral cuando la línea lo alcanza, con el punto de referencia al 62 % de la altura de la pantalla.
+- No fija la sección ni cambia la velocidad del scroll.
+- Anima solo `transform`, en un único `requestAnimationFrame`, y solo mientras la lista está a la vista.
+- Sin JavaScript, la lista se ve igual que antes.
+- Con movimiento reducido se conserva, porque es el visitante quien lo mueve con el scroll.
+- Se descartó un hero fijado con secuencia de cuadros: retrasaría el botón de agendar varias pantallas en celular.
