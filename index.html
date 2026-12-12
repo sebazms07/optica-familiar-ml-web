@@ -224,26 +224,6 @@ main>section.coll{background:var(--paper-2);padding-bottom:var(--section)}
 .coll .head .lead{margin:0;max-width:26rem}
 .coll .wide{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 52%}
 @media(max-width:760px){.coll .wide{aspect-ratio:4/3;object-position:50% 45%}}
-/* Estante: al pasar el mouse, cada montura se acerca en una tarjeta y el resto se atenúa.
-   Coordenadas en píxeles de la foto original (2000×1125); --cx/--cy/--cw/--ch = recorte visible. */
-.shelf{position:relative;--cx:0;--cy:139.3;--cw:2000;--ch:857.1}
-.shelf>picture{display:block}
-.shelf .pair{display:none}
-@media(hover:hover) and (pointer:fine){
- .shelf .pair{--pad:8;display:block;position:absolute;z-index:2;
-  left:calc((var(--x) - var(--pad) - var(--cx)) / var(--cw) * 100%);width:calc((var(--w) + var(--pad) * 2) / var(--cw) * 100%);
-  top:calc((548 - var(--cy)) / var(--ch) * 100%);height:calc(88 / var(--ch) * 100%);
-  background:var(--paper) no-repeat;background-size:calc(2000 / (var(--w) + var(--pad) * 2) * 100%) auto;
-  background-position:calc((var(--x) - var(--pad)) / (2000 - var(--w) - var(--pad) * 2) * 100%) calc(548 / (1125 - 88) * 100%);
-  border-radius:var(--r-tile);opacity:0;transform-origin:var(--ox,50%) 100%;
-  transition:opacity 160ms var(--ease-out),transform 300ms var(--ease-out),box-shadow 300ms var(--ease-out)}
- .shelf:hover .pair{background-image:url(img/monturas-2720.webp)}
- .shelf .pair:hover{opacity:1;transform:translateY(-12%) scale(1.6);box-shadow:0 1px 2px rgba(22,40,61,.08),0 14px 28px -10px rgba(22,40,61,.28);z-index:3}
- .shelf::after{content:"";position:absolute;inset:0;z-index:1;background:var(--paper-2);opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out)}
- .shelf:has(.pair:hover)::after{opacity:.45}
-}
-@media(hover:hover) and (pointer:fine) and (max-width:760px){.shelf{--cx:250;--cy:0;--cw:1500;--ch:1125}.shelf .edge{display:none}}
-@media(prefers-reduced-motion:reduce){.shelf .pair:hover{transform:none}}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5);margin-top:var(--s-5)}
 .tile{background:var(--card);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
 .tile img{width:100%;aspect-ratio:4/5;object-fit:cover}
@@ -368,7 +348,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 var
 </nav>
 
 <header class="hero" id="inicio">
-  <picture><source type="image/webp" srcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1600.webp 1600w, img/hero-2000.webp 2000w" sizes="(min-width:1200px) 64vw, 100vw"><img src="img/hero.jpg" alt="Gafas de acetato azul oscuro sobre fondo claro" width="2000" height="1125" fetchpriority="high"></picture>
+  <picture><source type="image/webp" srcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1600.webp 1600w, img/hero-2000.webp 2000w, img/hero-2720.webp 2720w" sizes="(min-width:1200px) 64vw, 100vw"><img src="img/hero.jpg" alt="Gafas de acetato azul oscuro sobre fondo claro" width="2000" height="1125" fetchpriority="high"></picture>
   <div class="wrap">
     <div class="txt">
       <p class="loc">Óptica Familiar ML · Manizales</p>
@@ -393,7 +373,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 var
 
 <section class="exam" id="examen">
   <div class="wrap split">
-    <figure class="media"><picture><source type="image/webp" srcset="img/consultorio-640.webp 640w, img/consultorio-1024.webp 1024w, img/consultorio-1500.webp 1500w" sizes="(max-width:860px) calc(100vw - 44px), 600px"><img class="tall" src="img/consultorio.jpg" alt="Consultorio de optometría de Óptica Familiar ML con foróptero y equipo de diagnóstico" width="1500" height="2000" loading="lazy"></picture><figcaption>Nuestro consultorio en Manizales.</figcaption></figure>
+    <figure class="media"><picture><source type="image/webp" srcset="img/consultorio-640.webp 640w, img/consultorio-1024.webp 1024w, img/consultorio-1500.webp 1500w, img/consultorio-1752.webp 1752w" sizes="(max-width:860px) calc(100vw - 44px), 600px"><img class="tall" src="img/consultorio.jpg" alt="Consultorio de optometría de Óptica Familiar ML con foróptero y equipo de diagnóstico" width="1500" height="2000" loading="lazy"></picture><figcaption>Nuestro consultorio en Manizales.</figcaption></figure>
     <div>
       <p class="k">Examen visual especializado</p>
       <h2 class="h">Un diagnóstico preciso, sin afanes.</h2>
@@ -418,20 +398,19 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 var
       <p class="lead">Monturas de las mejores marcas, gafas de sol con estilo y lentes de contacto para cada necesidad.</p>
     </div>
   </div>
-  <div class="shelf"><picture><source media="(max-width:760px)" type="image/webp" srcset="img/monturas-movil-640.webp 640w, img/monturas-movil-1100.webp 1100w, img/monturas-movil-1500.webp 1500w" sizes="100vw"><source media="(max-width:760px)" srcset="img/monturas-movil.jpg"><source type="image/webp" srcset="img/monturas-640.webp 640w, img/monturas-1024.webp 1024w, img/monturas-1600.webp 1600w, img/monturas-2000.webp 2000w, img/monturas-2720.webp 2720w" sizes="100vw"><img class="wide" src="img/monturas.jpg" alt="Hilera de monturas de distintos estilos sobre un estante de madera" width="2000" height="1125" loading="lazy"></picture>
-  <div aria-hidden="true"><span class="pair edge" style="--x:127;--w:211;--ox:8%"></span><span class="pair" style="--x:348;--w:210"></span><span class="pair" style="--x:577;--w:196"></span><span class="pair" style="--x:798;--w:187"></span><span class="pair" style="--x:1012;--w:199"></span><span class="pair" style="--x:1233;--w:198"></span><span class="pair" style="--x:1448;--w:209"></span><span class="pair edge" style="--x:1667;--w:209;--ox:92%"></span></div></div>
+  <picture><source media="(max-width:760px)" type="image/webp" srcset="img/monturas-movil-640.webp 640w, img/monturas-movil-1100.webp 1100w, img/monturas-movil-1500.webp 1500w" sizes="100vw"><source media="(max-width:760px)" srcset="img/monturas-movil.jpg"><source type="image/webp" srcset="img/monturas-640.webp 640w, img/monturas-1024.webp 1024w, img/monturas-1600.webp 1600w, img/monturas-2000.webp 2000w, img/monturas-2720.webp 2720w" sizes="100vw"><img class="wide" src="img/monturas.jpg" alt="Hilera de monturas de distintos estilos sobre un estante de madera" width="2000" height="1125" loading="lazy"></picture>
   <div class="wrap">
     <div class="tiles">
       <article class="tile">
-        <picture><source type="image/webp" srcset="img/persona-640.webp 640w, img/persona-1024.webp 1024w, img/persona-1500.webp 1500w" sizes="(max-width:860px) calc(100vw - 44px), 380px"><img src="img/persona.jpg" alt="Mujer sonriente con gafas de carey" width="1500" height="2000" loading="lazy"></picture>
+        <picture><source type="image/webp" srcset="img/persona-640.webp 640w, img/persona-1024.webp 1024w, img/persona-1500.webp 1500w, img/persona-1752.webp 1752w" sizes="(max-width:860px) calc(100vw - 44px), 380px"><img src="img/persona.jpg" alt="Mujer sonriente con gafas de carey" width="1500" height="2000" loading="lazy"></picture>
         <div><h3>Lentes a tu medida</h3><p>Formulación precisa y monturas para todas las edades, también para los más pequeños.</p></div>
       </article>
       <article class="tile">
-        <picture><source type="image/webp" srcset="img/sol-640.webp 640w, img/sol-1024.webp 1024w, img/sol-1600.webp 1600w, img/sol-2000.webp 2000w" sizes="(max-width:860px) calc(100vw - 44px), 380px"><img src="img/sol.jpg" alt="Gafas de sol sobre piedra bajo luz directa" width="2000" height="2000" loading="lazy"></picture>
+        <picture><source type="image/webp" srcset="img/sol-640.webp 640w, img/sol-1024.webp 1024w, img/sol-1600.webp 1600w, img/sol-2000.webp 2000w, img/sol-2048.webp 2048w" sizes="(max-width:860px) calc(100vw - 44px), 380px"><img src="img/sol.jpg" alt="Gafas de sol sobre piedra bajo luz directa" width="2000" height="2000" loading="lazy"></picture>
         <div><h3>Gafas de sol</h3><p>Protección para tus ojos, con el estilo que buscas.</p></div>
       </article>
       <article class="tile">
-        <picture><source type="image/webp" srcset="img/contacto-640.webp 640w, img/contacto-1024.webp 1024w, img/contacto-1600.webp 1600w, img/contacto-2000.webp 2000w" sizes="(max-width:860px) calc(100vw - 44px), 380px"><img src="img/contacto.jpg" alt="Lente de contacto sobre la yema de un dedo" width="2000" height="2000" loading="lazy"></picture>
+        <picture><source type="image/webp" srcset="img/contacto-640.webp 640w, img/contacto-1024.webp 1024w, img/contacto-1600.webp 1600w, img/contacto-2000.webp 2000w, img/contacto-2048.webp 2048w" sizes="(max-width:860px) calc(100vw - 44px), 380px"><img src="img/contacto.jpg" alt="Lente de contacto sobre la yema de un dedo" width="2000" height="2000" loading="lazy"></picture>
         <div><h3>Lentes de contacto</h3><p>Opciones para cada necesidad, con la asesoría para usarlos bien.</p></div>
       </article>
     </div>
@@ -467,7 +446,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 var
 
 <section>
   <div class="wrap split rev">
-    <div class="media"><picture><source type="image/webp" srcset="img/ajuste-640.webp 640w, img/ajuste-1024.webp 1024w, img/ajuste-1600.webp 1600w, img/ajuste-2000.webp 2000w" sizes="(max-width:860px) calc(100vw - 44px), 600px"><img src="img/ajuste.jpg" alt="Clienta probándose gafas nuevas en la óptica" width="2000" height="1500" loading="lazy"></picture></div>
+    <div class="media"><picture><source type="image/webp" srcset="img/ajuste-640.webp 640w, img/ajuste-1024.webp 1024w, img/ajuste-1600.webp 1600w, img/ajuste-2000.webp 2000w, img/ajuste-2336.webp 2336w" sizes="(max-width:860px) calc(100vw - 44px), 600px"><img src="img/ajuste.jpg" alt="Clienta probándose gafas nuevas en la óptica" width="2000" height="1500" loading="lazy"></picture></div>
     <div>
       <p class="k">Atención personalizada</p>
       <h2 class="h">Contigo hasta el último ajuste.</h2>
@@ -516,7 +495,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 var
       <a class="btn ghost" href="https://wa.me/573106369958" target="_blank" rel="noopener">Escríbenos por WhatsApp ›</a>
     </div>
   </div>
-  <div class="wrap visit"><picture><source type="image/webp" srcset="img/tienda-640.webp 640w, img/tienda-1024.webp 1024w, img/tienda-1600.webp 1600w, img/tienda-2000.webp 2000w" sizes="(max-width:860px) calc(100vw - 44px), 680px"><img class="store" src="img/tienda.jpg" alt="Interior de la tienda de Óptica Familiar ML con exhibidores iluminados de monturas" width="2000" height="1125" loading="lazy"></picture>
+  <div class="wrap visit"><picture><source type="image/webp" srcset="img/tienda-640.webp 640w, img/tienda-1024.webp 1024w, img/tienda-1600.webp 1600w, img/tienda-2000.webp 2000w, img/tienda-2720.webp 2720w" sizes="(max-width:860px) calc(100vw - 44px), 680px"><img class="store" src="img/tienda.jpg" alt="Interior de la tienda de Óptica Familiar ML con exhibidores iluminados de monturas" width="2000" height="1125" loading="lazy"></picture>
     <iframe class="map" title="Mapa: Óptica Familiar ML, Calle 21 # 23-48, Manizales" src="https://www.google.com/maps?q=Calle+21+%2323-48,+Manizales,+Caldas,+Colombia&amp;hl=es&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
 </section>
