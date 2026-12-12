@@ -40,7 +40,7 @@ motion:
   ease-out: "cubic-bezier(0.23, 1, 0.32, 1)"
   ease-in-out: "cubic-bezier(0.77, 0, 0.175, 1)"
   ease-drawer: "cubic-bezier(0.32, 0.72, 0, 1)"
-  durations: { press: "160ms", fast: "200ms", base: "300ms", reveal: "800ms (se revisa en Fase 4)" }
+  durations: { press: "160ms", fast: "200ms", base: "300ms" }
 ---
 
 # Óptica Familiar ML — sistema de diseño
@@ -121,13 +121,27 @@ Reglas:
 - **Pie:** las redes van como píldoras de 44 px.
 - **Datos sin cortes:** los fragmentos de la dirección y el horario usan `.nowrap` para no partirse.
 
-## Movimiento (base; se define en la Fase 4)
+## Movimiento (Fase 4)
 
-- Curvas y duraciones como tokens (ver el frontmatter).
-- El movimiento de interfaz dura menos de 300 ms.
-- Al presionar un botón: `scale(.97)` en 160 ms.
-- El revelado `.rv` queda de forma provisional y se revisa en la Fase 4.
-- Con `prefers-reduced-motion` se desactivan el revelado, el scroll suave y las transiciones de botón.
+Regla general: casi nada se mueve. Lo que se mueve tiene un motivo concreto.
+
+| Elemento | Movimiento | Motivo |
+|---|---|---|
+| Botones | Presión `scale(.97)` en 160 ms; color al pasar el puntero en 200 ms | Confirma el toque |
+| Menú móvil | Entra con opacidad y 0.5rem hacia abajo en 200 ms `--ease-out`; sale en 150 ms; con Escape cierra al instante | Muestra de dónde sale el panel |
+| Error del nombre | Fundido de 150 ms en un espacio ya reservado | Indica el cambio de estado sin mover nada |
+| Botón flotante de WhatsApp | Opacidad y 0.75rem, ambos en 200 ms `--ease-out` | Aparece y desaparece como un solo objeto |
+| Gafas del hero y línea de pasos | Ligados al scroll (ver la sección de momentos de scroll) | Son los dos momentos aprobados |
+
+**Se quitó:**
+- El revelado al hacer scroll en 16 bloques. Retrasaba el formulario y los datos de contacto, y sin JavaScript los dejaba invisibles.
+- El zoom del botón flotante al pasar el puntero.
+
+**Reglas:**
+- El hover solo existe bajo `@media (hover:hover) and (pointer:fine)`.
+- Todas las animaciones son transiciones CSS, así que se pueden interrumpir y retoman desde donde van.
+- Solo se animan `transform` y `opacity`.
+- Con `prefers-reduced-motion` se quitan los desplazamientos y el zoom; se conservan los fundidos.
 
 ## Momentos de scroll (Fase 3)
 
