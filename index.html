@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Óptica Familiar ML · Rediseño</title>
+<meta name="claude:search" content="Propuesta de rediseño de la página de inicio de una óptica en Manizales, con estilo fotográfico, sobrio y premium inspirado en Apple. Muestra examen visual, monturas, lentes de sol y de contacto, salud visual y un agendador de citas que arma el mensaje para WhatsApp. Landing page de óptica, sitio web de optometría.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#000000);--bg-2:light-dark(#f5f5f7,#161617);--cell:light-dark(#ffffff,#1c1c1e);
+--label:light-dark(#1d1d1f,#f5f5f7);--label-2:light-dark(#6e6e73,#a1a1a6);
+--sep:light-dark(#d2d2d7,#424245);--fill:light-dark(rgba(120,120,128,.12),rgba(120,120,128,.26));
+--accent:#ea7054;--accent-fill:#c4502f;--accent-text:light-dark(#b9482a,#f0896f);
+--navy:#162944;--cream:#f1eee8;
+--glass:light-dark(rgba(255,255,255,.72),rgba(22,22,23,.72));
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--ease:cubic-bezier(.32,.72,0,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--label);font:17px/1.47 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent-text);text-decoration:none}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.06}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+section{padding:120px 0}
+.k{font-size:17px;font-weight:600;color:var(--accent-text);margin-bottom:10px}
+.h{font-size:clamp(38px,5.4vw,64px)}
+.lead{color:var(--label-2);font-size:clamp(19px,1.9vw,22px);line-height:1.4;max-width:620px;margin-top:18px}
+.lead strong{color:var(--label);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border-radius:999px;font:500 17px var(--font);border:0;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.btn.pri{background:var(--accent-fill);color:#fff}.btn.pri:hover{background:#ad4529}
+.btn.ghost{color:var(--accent-text);padding:0 8px}.btn.ghost:hover{text-decoration:underline}
+.btn:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--sep) 60%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:52px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--label);font-weight:600;font-size:16px;letter-spacing:-.01em}
+.brand svg{width:34px;height:16px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{color:var(--label);opacity:.8;font-size:13px}nav ul a:hover{opacity:1}
+nav .btn{min-height:32px;padding:0 14px;font-size:13px}
+@media(max-width:800px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* Hero */
+.hero{position:relative;background:linear-gradient(180deg,#e2ddd3,#ece8e1 55%,#f5f4ef);color:#1d1d1f;overflow:hidden;min-height:min(80vh,680px);display:flex;align-items:center;padding:0}
+.hero picture,.hero>img{position:absolute;inset:0;width:100%;height:100%}
+.hero>img{object-fit:cover;object-position:62% 50%}
+@media(min-width:1200px){.hero>img{left:auto;right:0;width:64%;object-position:100% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%)}}
+.hero .txt{max-width:440px}
+.hero .wrap{position:relative;width:100%}
+.hero .txt{max-width:520px;padding:80px 0}
+.hero .loc{font-size:15px;color:#5e5e63;margin-bottom:14px}
+.hero h1{font-size:clamp(48px,6vw,76px);letter-spacing:-.035em;line-height:1.02}
+.hero .lead{color:#424245}
+.hero .cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.hero .btn.ghost{color:#b9482a}
+.promo{margin-top:28px;font-size:14px;color:#5e5e63}.promo b{color:#1d1d1f;font-weight:600}
+@media(max-width:1199px){
+ .hero{display:block;min-height:0}
+ .hero>img{position:static;height:auto;aspect-ratio:16/9;object-position:80% 50%}
+}
+@media(max-width:760px){
+ .hero>img{aspect-ratio:1/1;object-position:90% 50%}
+ .hero .txt{padding:48px 0 8px}
+}
+
+/* Statement */
+.statement p{font-size:clamp(26px,3.4vw,40px);line-height:1.2;font-weight:600;letter-spacing:-.02em;max-width:980px;color:var(--label-2)}
+.statement p b{color:var(--label);font-weight:600}
+
+/* Split */
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:72px;align-items:center}
+.split.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.split.rev .media{order:2}
+.media{margin:0}.media img{width:100%;border-radius:24px;object-fit:cover}
+.media img.tall{aspect-ratio:4/5;object-position:50% 45%}
+figcaption{font-size:13px;color:var(--label-2);margin-top:12px}
+@media(max-width:860px){.split,.split.rev{grid-template-columns:minmax(0,1fr);gap:40px}.split.rev .media{order:0}}
+.list{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--sep)}
+.list li{padding:16px 0;border-bottom:1px solid var(--sep);font-size:17px;display:flex;justify-content:space-between;gap:16px}
+.list li span{color:var(--label-2)}
+
+/* Colección */
+.coll{background:var(--bg-2);padding-bottom:0}
+.coll .head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.coll .wide{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 52%}
+@media(max-width:760px){.coll .wide{aspect-ratio:16/10;object-position:50% 75%}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tile{background:var(--cell);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.tile img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.tile div{padding:28px 28px 32px}
+.tile h3{font-size:24px;margin-bottom:8px}
+.tile p{color:var(--label-2);font-size:16px}
+@media(max-width:860px){.tiles{grid-template-columns:minmax(0,1fr)}.tile img{aspect-ratio:4/3}}
+
+.brands{margin-top:72px;text-align:center}
+.brands ul{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.brands li{background:var(--cell);border-radius:18px;height:104px;display:flex;align-items:center;justify-content:center;padding:0 18px}
+.brands li img{max-height:42px;max-width:100%;width:auto;filter:grayscale(1);opacity:.72;transition:filter .3s,opacity .3s}
+.brands li img.sq{max-height:48px}
+.brands li img.ess{opacity:1;filter:grayscale(1) contrast(1.6) brightness(.8)}
+.brands li:hover img{filter:none;opacity:1}
+.wm{color:var(--label);opacity:.72;line-height:1;text-align:center}
+.wm.vogue{font:700 30px/1 "Didot","Bodoni 72","Bodoni MT",Georgia,serif;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;gap:4px}
+.wm.vogue small{font:500 11px/1 var(--font);letter-spacing:.28em;text-transform:uppercase}
+.wm.jm{font:400 24px/1 "Didot","Bodoni 72","Bodoni MT",Georgia,serif;letter-spacing:.02em;white-space:nowrap}
+@media(max-width:900px){.brands ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.brands ul{grid-template-columns:repeat(2,minmax(0,1fr))}.brands li{height:88px}.wm.jm{font-size:19px}.wm.vogue{font-size:26px}}
+/* Salud */
+.health{position:relative;background:#0c1626;color:#f5f5f7;overflow:hidden;padding:0}
+.health>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 50%}
+.health .wrap{position:relative;display:flex;justify-content:flex-end}
+.health .txt{max-width:500px;padding:140px 0}
+.health .k{color:#f5a28c}
+.health .lead{color:#c7c7cc}
+.health .list{border-color:rgba(255,255,255,.18)}
+.health .list li{border-color:rgba(255,255,255,.18)}
+@media(max-width:860px){
+ .health>img{position:static;height:auto;aspect-ratio:16/10;object-position:18% 50%}
+ .health .txt{padding:48px 0 96px}
+}
+
+/* Pasos */
+.steps{counter-reset:s;list-style:none;padding:0;margin:36px 0 0;display:grid;gap:26px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;border:1.5px solid var(--sep);display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--label-2)}
+.steps b{display:block;font-size:19px;font-weight:600;margin-bottom:2px}
+.steps span{color:var(--label-2);font-size:16px}
+
+/* Agenda */
+.book-sec{background:var(--bg-2)}
+.book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+@media(max-width:900px){.book{grid-template-columns:minmax(0,1fr);gap:40px}}
+.card{background:var(--cell);border-radius:24px;padding:36px}
+@media(max-width:520px){.card{padding:24px}}
+.field{margin-bottom:26px}
+.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:10px}
+input,textarea{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--fill);color:var(--label);font:16px var(--font);padding:0 14px}
+input::placeholder,textarea::placeholder{color:var(--label-2)}
+textarea{padding:12px 14px;resize:vertical;line-height:1.4}
+.opt{font-weight:400;color:var(--label-2);font-size:13px;margin-left:6px}
+.note{font-size:13px;color:var(--label-2);margin-top:16px}
+.contact{list-style:none;padding:0;margin:36px 0 0;border-top:1px solid var(--sep)}
+.contact li{padding:16px 0;border-bottom:1px solid var(--sep)}
+.contact span{display:block;font-size:13px;color:var(--label-2);margin-bottom:2px}
+
+/* Ubicación */
+.where{text-align:center}
+.where .addr{font-size:clamp(40px,7vw,88px);font-weight:600;letter-spacing:-.035em;line-height:1;margin:18px 0 14px}
+.where .store{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 55%;border-radius:24px;margin-top:64px}
+@media(max-width:760px){.where .store{aspect-ratio:4/3;margin-top:48px}}
+.where .hours{margin-top:20px;font-size:17px;color:var(--label-2)}.where .hours b{color:var(--label);font-weight:600}.where .hours span{margin:0 8px}
+.where .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+
+footer{background:var(--bg-2);padding:28px 0 44px;font-size:13px;color:var(--label-2)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--sep);padding-top:20px}
+footer a{color:var(--label-2)}footer a:hover{color:var(--label)}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Óptica Familiar ML, inicio">
+      <svg viewBox="0 0 34 16" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><circle cx="26" cy="8" r="6.5"/><path d="M14.5 7q2.5-2 5 0"/></svg>
+      Óptica Familiar ML
+    </a>
+    <ul>
+      <li><a href="#examen">Examen visual</a></li>
+      <li><a href="#coleccion">Colección</a></li>
+      <li><a href="#salud">Salud visual</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+    </ul>
+    <a class="btn pri" href="#agenda">Agendar cita</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <img src="img/hero.jpg" alt="Gafas de acetato azul oscuro sobre fondo claro" width="2000" height="1125" fetchpriority="high">
+  <div class="wrap">
+    <div class="txt">
+      <p class="loc">Óptica Familiar ML · Manizales</p>
+      <h1>Ve la vida con claridad.</h1>
+      <p class="lead">Exámenes visuales completos y monturas y lentes para todas las edades, con atención personalizada.</p>
+      <div class="cta">
+        <a class="btn pri" href="#agenda">Agendar mi cita</a>
+        <a class="btn ghost" href="#examen">Conocer más ›</a>
+      </div>
+      <p class="promo"><b>10% de descuento</b> en tu primera cita.</p>
+    </div>
+  </div>
+</header>
+
+<section class="statement">
+  <div class="wrap rv">
+    <p>Cuidamos la salud de tu visión. <b>Calidad, estilo y la atención cercana de una óptica familiar, en el centro de Manizales.</b></p>
+  </div>
+</section>
+
+<section id="examen" style="padding-top:0">
+  <div class="wrap split">
+    <figure class="media rv"><img class="tall" src="img/consultorio.jpg" alt="Consultorio de optometría de Óptica Familiar ML con foróptero y equipo de diagnóstico" width="1500" height="2000" loading="lazy"><figcaption>Nuestro consultorio en Manizales.</figcaption></figure>
+    <div class="rv">
+      <p class="k">Examen visual especializado</p>
+      <h2 class="h">Un diagnóstico preciso, sin afanes.</h2>
+      <p class="lead">Medimos tu agudeza visual y revisamos la salud de tus ojos para darte la fórmula exacta y detectar a tiempo cualquier problema.</p>
+      <ul class="list">
+        <li>Agudeza visual y refracción</li>
+        <li>Salud ocular y detección temprana</li>
+        <li>Adaptación de lentes óptimos</li>
+      </ul>
+      <div style="margin-top:32px"><a class="btn pri" href="#agenda">Agendar examen</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="coll" id="coleccion">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <p class="k">Colección</p>
+        <h2 class="h">Tus gafas dicen<br>mucho de ti.</h2>
+      </div>
+      <p class="lead" style="margin:0;max-width:440px">Monturas de las mejores marcas, gafas de sol con estilo y lentes de contacto para cada necesidad.</p>
+    </div>
+  </div>
+  <img class="wide rv" src="img/monturas.jpg" alt="Hilera de monturas de distintos estilos sobre un estante de madera" width="2000" height="1125" loading="lazy">
+  <div class="wrap" style="padding-top:22px;padding-bottom:120px">
+    <div class="tiles">
+      <article class="tile rv">
+        <img src="img/persona.jpg" alt="Mujer sonriente con gafas de carey" width="1500" height="2000" loading="lazy">
+        <div><h3>Lentes a tu medida</h3><p>Formulación precisa y monturas para todas las edades, también para los más pequeños.</p></div>
+      </article>
+      <article class="tile rv">
+        <img src="img/sol.jpg" alt="Gafas de sol sobre piedra bajo luz directa" width="2000" height="2000" loading="lazy">
+        <div><h3>Gafas de sol</h3><p>Protección para tus ojos, con el estilo que buscas.</p></div>
+      </article>
+      <article class="tile rv">
+        <img src="img/contacto.jpg" alt="Lente de contacto sobre la yema de un dedo" width="2000" height="2000" loading="lazy">
+        <div><h3>Lentes de contacto</h3><p>Opciones para cada necesidad, con la asesoría para usarlos bien.</p></div>
+      </article>
+    </div>
+    <div class="brands rv">
+      <p class="k">Marcas que encuentras en la tienda</p>
+      <ul>
+        <li><img src="img/marcas/rayban.svg" alt="Ray-Ban"></li>
+        <li><img src="img/marcas/oakley.svg" alt="Oakley"></li>
+        <li><span class="wm vogue" aria-label="Vogue Eyewear">VOGUE<small>eyewear</small></span></li>
+        <li><span class="wm jm">Jean Monnier</span></li>
+        <li><img src="img/marcas/zeiss.svg" alt="ZEISS" class="sq"></li>
+        <li><img src="img/marcas/essilor.png" alt="Essilor" class="ess"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="health" id="salud">
+  <img src="img/ojo.jpg" alt="Primer plano de un ojo humano" width="2000" height="1125" loading="lazy">
+  <div class="wrap">
+    <div class="txt rv">
+      <p class="k">Salud visual</p>
+      <h2 class="h">Ojos sanos,<br>vida sana.</h2>
+      <p class="lead">Los exámenes regulares son la clave para detectar a tiempo cualquier problema y mantener una visión clara.</p>
+      <ul class="list">
+        <li>Detección temprana de enfermedades</li>
+        <li>Prevención de problemas visuales</li>
+        <li>Mejor calidad de vida</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split rev">
+    <div class="media rv"><img src="img/ajuste.jpg" alt="Clienta probándose gafas nuevas en la óptica" width="2000" height="1500" loading="lazy"></div>
+    <div class="rv">
+      <p class="k">Atención personalizada</p>
+      <h2 class="h">Contigo hasta el último ajuste.</h2>
+      <ol class="steps">
+        <li><div><b>Agenda tu cita</b><span>Escríbenos por WhatsApp y acordamos el día y la hora.</span></div></li>
+        <li><div><b>Examen visual</b><span>Evaluamos tu visión y la salud de tus ojos.</span></div></li>
+        <li><div><b>Elige tu montura</b><span>Te asesoramos para encontrar la que va contigo.</span></div></li>
+        <li><div><b>Estrena tus gafas</b><span>Las ajustamos para que queden perfectas.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="book-sec" id="agenda">
+  <div class="wrap book">
+    <div class="rv">
+      <p class="k">Agenda tu cita</p>
+      <h2 class="h">Pide tu cita en segundos.</h2>
+      <p class="lead">Escríbenos y acordamos contigo el día y la hora. <strong>Tu primera cita tiene 10% de descuento.</strong></p>
+      <ul class="contact">
+        <li><span>WhatsApp y llamadas</span><a href="https://wa.me/573106369958" target="_blank" rel="noopener">+57 310 636 9958</a></li>
+        <li><span>Correo</span><a href="mailto:opticafamiliarml@gmail.com">opticafamiliarml@gmail.com</a></li>
+        <li><span>Dirección</span>Calle 21 # 23-48, Manizales, Caldas</li>
+        <li><span>Horario</span>Lunes a sábado, 9:00 a. m. a 6:00 p. m. Domingo cerrado.</li>
+      </ul>
+    </div>
+
+    <form class="card rv" id="f" novalidate>
+      <div class="field"><label for="nm" class="lbl">Nombre</label><input id="nm" autocomplete="name" placeholder="Tu nombre"></div>
+      <div class="field"><label for="ms" class="lbl">¿En qué te ayudamos? <span class="opt">Opcional</span></label><textarea id="ms" rows="3" placeholder="Por ejemplo: quiero un examen visual o ver monturas."></textarea></div>
+      <a class="btn pri" id="wa" href="https://wa.me/573106369958" target="_blank" rel="noopener" style="width:100%">Pedir cita por WhatsApp</a>
+      <p class="note">Se abre WhatsApp con tu mensaje listo para enviar. Te respondemos para acordar el día y la hora.</p>
+    </form>
+  </div>
+</section>
+
+<section class="where" id="ubicacion">
+  <div class="wrap rv">
+    <p class="k">Ubicación</p>
+    <p class="addr">Calle 21 # 23-48</p>
+    <p class="lead" style="margin:0 auto">Centro de Manizales, Caldas. Visítanos y conoce toda la colección en persona.</p>
+    <p class="hours"><b>Lunes a sábado</b> 9:00 a. m. – 6:00 p. m. <span>·</span> <b>Domingo</b> cerrado</p>
+    <div class="cta">
+      <a class="btn pri" href="https://www.google.com/maps/search/?api=1&query=Calle+21+%2323-48+Manizales+Caldas" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn ghost" href="https://wa.me/573106369958" target="_blank" rel="noopener">Escríbenos por WhatsApp ›</a>
+    </div>
+  </div>
+  <div class="wrap"><img class="store rv" src="img/tienda.jpg" alt="Interior de la tienda de Óptica Familiar ML con exhibidores iluminados de monturas" width="2000" height="1125" loading="lazy"></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Óptica Familiar ML · Manizales, Caldas</span>
+    <span><a href="https://www.instagram.com/opticafamiliarml/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/opticafamiliarm" target="_blank" rel="noopener">Facebook</a> · <a href="https://wa.me/573106369958" target="_blank" rel="noopener">WhatsApp</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const upd=()=>{
+  const nm=$('#nm').value.trim(),ms=$('#ms').value.trim();
+  let t='Hola, me gustaría agendar una cita.';
+  if(nm)t+='\nMi nombre es '+nm+'.';
+  if(ms)t+='\n'+ms;
+  $('#wa').href='https://wa.me/573106369958?text='+encodeURIComponent(t);
+};
+$('#nm').addEventListener('input',upd);$('#ms').addEventListener('input',upd);upd();
+$('#f').addEventListener('submit',e=>e.preventDefault());
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
