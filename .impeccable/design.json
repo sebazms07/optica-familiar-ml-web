@@ -1,203 +1,112 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T19:54:35",
+  "generatedAt": "2026-12-11T21:00:00",
   "title": "Design System: Óptica Familiar ML",
+  "northStar": "La óptica del barrio, con luz de mañana",
+  "theme": "light-only",
   "extensions": {
     "colorMeta": {
-      "coral-fill": {
+      "coral": {
         "role": "primary",
         "displayName": "Coral de acción",
         "canonical": "#c4502f",
-        "tonalRamp": [
-          "#3a160c",
-          "#5e2414",
-          "#83321d",
-          "#a84127",
-          "#c4502f",
-          "#d97a5f",
-          "#eba891",
-          "#f8d9cf"
-        ]
-      },
-      "coral-accent": {
-        "role": "primary",
-        "displayName": "Coral de señal",
-        "canonical": "#ea7054"
+        "hover": "#a9431f",
+        "text": "#a8401f",
+        "soft": "#f7e3da",
+        "signal": "#ea7054"
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Tinta",
-        "canonical": "#1d1d1f",
+        "displayName": "Azul tinta",
+        "canonical": "#16283d",
         "tonalRamp": [
-          "#1d1d1f",
-          "#333336",
-          "#48484b",
-          "#6e6e73",
-          "#86868b",
-          "#a1a1a6",
-          "#d2d2d7",
-          "#f5f5f7"
+          "#16283d",
+          "#3f4a57",
+          "#5d6570",
+          "#9c917f",
+          "#e3d9c9"
         ]
       },
-      "night-navy": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Azul noche",
-        "canonical": "#0c1626"
+        "displayName": "Papel cálido",
+        "canonical": "#faf6ef",
+        "variants": {
+          "paper-2": "#f2ebdf",
+          "card": "#fffdf9",
+          "sand": "#ebe3d6"
+        }
       },
-      "whatsapp-green": {
+      "navy": {
+        "role": "secondary",
+        "displayName": "Azul de confianza",
+        "canonical": "#14263d",
+        "onText": "#d6dde6",
+        "onAccent": "#f5a28c"
+      },
+      "whatsapp": {
         "role": "tertiary",
         "displayName": "Verde WhatsApp",
         "canonical": "#25d366"
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Solo el H1 del hero."
+      "text": {
+        "family": "Atkinson Hyperlegible Next",
+        "file": "fonts/atkinson-hyperlegible-next-latin.woff2",
+        "weights": "200-800",
+        "fallbackSizeAdjust": "98.4% Arial"
       },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "H2 de cada sección."
+      "display": {
+        "family": "Fraunces",
+        "file": "fonts/fraunces-latin.woff2",
+        "weights": "300-700",
+        "axes": "opsz 9-144",
+        "fallbackSizeAdjust": "87% Georgia"
       },
       "eyebrow": {
-        "displayName": "Eyebrow",
-        "purpose": "Titulillo coral sobre cada H2."
+        "displayName": "Titulillo",
+        "purpose": "Texto aprobado sobre títulos; 16px/700 coral. Pendiente decidir si se conserva."
       }
     },
-    "shadows": [
-      {
-        "name": "menu-panel",
-        "value": "0 18px 30px rgba(0,0,0,.18)",
-        "purpose": "Panel del menú móvil."
-      },
-      {
-        "name": "float",
-        "value": "0 8px 24px rgba(0,0,0,.25)",
-        "purpose": "Botón flotante de WhatsApp."
-      }
+    "components": [
+      "btn.pri",
+      "btn.ghost",
+      "nav + menú móvil",
+      "hero",
+      "statement",
+      "split",
+      "tile",
+      "brands",
+      "health",
+      "steps",
+      "card + field",
+      "contact",
+      "where/visit",
+      "footer",
+      "wa-float"
     ],
-    "motion": [
-      {
-        "name": "ease-out-soft",
-        "value": "cubic-bezier(.32,.72,0,1)",
-        "purpose": "Revelado por scroll y escala de botones."
-      },
-      {
-        "name": "reveal-duration",
-        "value": "0.8s",
-        "purpose": "Fade + subida de 28px de .rv."
-      },
-      {
-        "name": "button-duration",
-        "value": "0.2s",
-        "purpose": "Hover y :active de botones."
+    "motion": {
+      "ease-out": "cubic-bezier(0.23,1,0.32,1)",
+      "ease-in-out": "cubic-bezier(0.77,0,0.175,1)",
+      "ease-drawer": "cubic-bezier(0.32,0.72,0,1)",
+      "durations": {
+        "press": "160ms",
+        "fast": "200ms",
+        "base": "300ms",
+        "reveal": "800ms"
       }
-    ],
-    "breakpoints": [
-      {
-        "name": "xs",
-        "value": "480px"
-      },
-      {
-        "name": "sm",
-        "value": "760px"
-      },
-      {
-        "name": "nav",
-        "value": "800px"
-      },
-      {
-        "name": "md",
-        "value": "860px"
-      },
-      {
-        "name": "md-plus",
-        "value": "900px"
-      },
-      {
-        "name": "lg",
-        "value": "1200px"
-      }
-    ]
-  },
-  "components": [
-    {
-      "name": "Botón primario",
-      "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Acción principal: agendar, pedir cita, cómo llegar.",
-      "html": "<a class=\"ds-btn-pri\" href=\"#\">Agendar mi cita</a>",
-      "css": ".ds-btn-pri{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border-radius:999px;background:#c4502f;color:#fff;font:500 17px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-decoration:none;transition:background .2s,transform .2s cubic-bezier(.32,.72,0,1)}.ds-btn-pri:hover{background:#ad4529}.ds-btn-pri:active{transform:scale(.97)}.ds-btn-pri:focus-visible{outline:3px solid #ea7054;outline-offset:3px}"
     },
-    {
-      "name": "Botón fantasma",
-      "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Acción secundaria en texto coral.",
-      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Conocer más ›</a>",
-      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:#b9482a;font:500 17px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-decoration:none}.ds-btn-ghost:hover{text-decoration:underline}.ds-btn-ghost:focus-visible{outline:3px solid #ea7054;outline-offset:3px}"
-    },
-    {
-      "name": "Campo de texto",
-      "kind": "input",
-      "refersTo": "input",
-      "description": "Campo del formulario de agenda.",
-      "html": "<input class=\"ds-input\" placeholder=\"Tu nombre\">",
-      "css": ".ds-input{width:100%;min-height:48px;border:0;border-radius:12px;background:rgba(120,120,128,.12);color:#1d1d1f;font:16px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:0 14px}.ds-input:focus-visible{outline:3px solid #ea7054;outline-offset:3px}"
-    },
-    {
-      "name": "Tarjeta de colección",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Foto + título + texto de una línea de producto.",
-      "html": "<article class=\"ds-tile\"><div class=\"ds-tile-img\"></div><div class=\"ds-tile-body\"><h3>Gafas de sol</h3><p>Protección para tus ojos, con el estilo que buscas.</p></div></article>",
-      "css": ".ds-tile{background:#fff;border-radius:24px;overflow:hidden;max-width:320px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}.ds-tile-img{aspect-ratio:4/3;background:#e2ddd3}.ds-tile-body{padding:28px}.ds-tile h3{margin:0 0 8px;font-size:24px;font-weight:600;letter-spacing:-.025em;color:#1d1d1f}.ds-tile p{margin:0;color:#6e6e73;font-size:16px}"
-    },
-    {
-      "name": "Casilla de marca",
-      "kind": "custom",
-      "refersTo": "brand-tile",
-      "description": "Logo de marca a todo color sobre blanco.",
-      "html": "<div class=\"ds-brand\"><span>VOGUE</span></div>",
-      "css": ".ds-brand{background:#fff;border:1px solid #d2d2d7;border-radius:18px;height:104px;width:180px;display:flex;align-items:center;justify-content:center;font:700 30px Didot,'Bodoni 72',Georgia,serif;color:#1d1d1f;letter-spacing:.04em}"
-    },
-    {
-      "name": "Botón flotante WhatsApp",
-      "kind": "button",
-      "refersTo": "whatsapp-float",
-      "description": "Acceso fijo a WhatsApp.",
-      "html": "<a class=\"ds-wa\" href=\"#\" aria-label=\"WhatsApp\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"currentColor\"><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></a>",
-      "css": ".ds-wa{width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s}.ds-wa:hover{transform:scale(1.06)}.ds-wa:focus-visible{outline:3px solid #ea7054;outline-offset:3px}"
+    "breakpoints": {
+      "nav-collapse": "860px",
+      "hero-stack": "1199px",
+      "split-stack": "860px",
+      "book-stack": "900px",
+      "tiles-stack": "860px",
+      "brands-3": "900px",
+      "brands-2": "520px",
+      "nav-compact": "480px",
+      "nav-tight": "360px"
     }
-  ],
-  "narrative": {
-    "northStar": "La óptica de barrio premium",
-    "overview": "Un negocio familiar del centro de Manizales vestido con los acabados de una marca grande. El sistema actual toma prestado el lenguaje de las tiendas de tecnología premium: tipografía del sistema muy apretada y en negrita, fotografía grande como protagonista, mucho aire entre secciones y un solo color de acento coral que marca cada acción. La cercanía la ponen el texto (tuteo, frases cortas) y las fotos de personas, no la forma.",
-    "keyCharacteristics": [
-      "Tipografía del sistema (SF/Segoe/Roboto), seminegrita 600 y tracking negativo en titulares.",
-      "Un único acento coral para botones, titulillos y enlaces.",
-      "Fotografía a sangre o en tarjetas de 24px de radio.",
-      "Claro/oscuro automático con `light-dark()`.",
-      "Aparición por desplazamiento (fade + subida de 28px) en casi todos los bloques."
-    ],
-    "rules": [
-      {
-        "name": "The One Coral Rule",
-        "body": "El coral es el único color de acción; ningún otro tono compite por el clic (salvo el verde reconocible de WhatsApp en el botón flotante).",
-        "section": "colors"
-      }
-    ],
-    "dos": [
-      "Do usar el coral (#c4502f relleno, #b9482a / #f0896f texto) como único color de acción.",
-      "Do mantener botones en píldora con alto mínimo de 44px.",
-      "Do dar a cada sección su titulillo coral + H2 + párrafo lead.",
-      "Do respetar `prefers-reduced-motion` y el anillo de foco coral de 3px."
-    ],
-    "donts": [
-      "Don't presentar como propias fotos que no son del negocio (ver PRODUCT.md, Evidence on Hand).",
-      "Don't introducir un segundo color de acción que compita con el coral.",
-      "Don't poner logos de marcas en gris o con baja opacidad: van a todo color sobre blanco.",
-      "Don't bajar textos por debajo de 12px."
-    ]
   }
 }
