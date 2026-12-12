@@ -222,8 +222,32 @@ figcaption{font-size:var(--fs-small);color:var(--ink-3);margin-top:var(--s-3)}
 main>section.coll{background:var(--paper-2);padding-bottom:var(--section)}
 .coll .head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-6);flex-wrap:wrap;margin-bottom:var(--s-7)}
 .coll .head .lead{margin:0;max-width:26rem}
-.coll .wide{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 52%}
-@media(max-width:760px){.coll .wide{aspect-ratio:4/3;object-position:50% 45%}}
+/* Carrusel de monturas: una a la vez, fundido lento y un acercamiento muy leve mientras está en pantalla.
+   La barra de progreso de la montura activa marca el tiempo; al terminar, pasa a la siguiente. */
+.reel{--reel-t:6s}
+.reel-track{position:relative;aspect-ratio:21/9;overflow:hidden;background:var(--sand);touch-action:pan-y}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 900ms var(--ease-in-out)}
+.slide.is-on{opacity:1;z-index:1}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.slide.is-on img{animation:reel-kb calc(var(--reel-t) + 900ms) linear forwards}
+@keyframes reel-kb{from{transform:scale(1)}to{transform:scale(1.05)}}
+.reel-ui{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);padding-top:var(--s-4);flex-wrap:wrap}
+.reel-cap{margin:0;display:flex;align-items:baseline;gap:var(--s-3);color:var(--ink-2)}
+.reel-n{font-size:var(--fs-small);font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--ink-3)}
+.reel-name{font-family:var(--font-display);font-size:1.25rem;color:var(--ink)}
+.reel-ctl{display:flex;align-items:center;gap:var(--s-2)}
+.reel-dots{display:flex}
+.reel-dot{width:2.75rem;height:2.75rem;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+.reel-dot i{display:block;width:2rem;height:2px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.reel-dot i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.reel-dot[aria-current] i::after{animation:reel-fill var(--reel-t) linear forwards}
+@keyframes reel-fill{to{transform:scaleX(1)}}
+.reel-pause{width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.reel-pause path{fill:currentColor}.reel-pause .i-play,.reel.is-paused.is-held .reel-pause .i-pause{display:none}.reel.is-paused.is-held .reel-pause .i-play{display:inline}
+.reel.is-paused .reel-dot i::after,.reel.is-paused .slide img{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.reel-dot:hover i{background:var(--field-line)}.reel-pause:hover{border-color:var(--field-line)}}
+@media(max-width:760px){.reel-track{aspect-ratio:4/3}.reel-dot{width:2.25rem}.reel-dot i{width:1.5rem}}
+@media(prefers-reduced-motion:reduce){.slide{transition-duration:200ms}.slide.is-on img{animation:none}.reel-dot[aria-current] i::after{animation:none;transform:scaleX(1)}}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5);margin-top:var(--s-5)}
 .tile{background:var(--card);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
 .tile img{width:100%;aspect-ratio:4/5;object-fit:cover}
@@ -398,7 +422,20 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 var
       <p class="lead">Monturas de las mejores marcas, gafas de sol con estilo y lentes de contacto para cada necesidad.</p>
     </div>
   </div>
-  <picture><source media="(max-width:760px)" type="image/webp" srcset="img/monturas-movil-640.webp 640w, img/monturas-movil-1100.webp 1100w, img/monturas-movil-1500.webp 1500w" sizes="100vw"><source media="(max-width:760px)" srcset="img/monturas-movil.jpg"><source type="image/webp" srcset="img/monturas-640.webp 640w, img/monturas-1024.webp 1024w, img/monturas-1600.webp 1600w, img/monturas-2000.webp 2000w, img/monturas-2720.webp 2720w" sizes="100vw"><img class="wide" src="img/monturas.jpg" alt="Hilera de monturas de distintos estilos sobre un estante de madera" width="2000" height="1125" loading="lazy"></picture>
+  <div class="reel" role="region" aria-roledescription="carrusel" aria-label="Monturas de la colección" data-names="Acetato negro mate|Carey havana|Acetato cristal|Metal dorado|Negro y dorado|Carey miel">
+  <div class="reel-track">
+    <figure class="slide is-on" role="group" aria-roledescription="diapositiva" aria-label="1 de 6"><picture><source type="image/webp" srcset="img/reel-1-640.webp 640w, img/reel-1-1024.webp 1024w, img/reel-1-1600.webp 1600w, img/reel-1-2000.webp 2000w, img/reel-1-2720.webp 2720w" sizes="100vw"><img src="img/reel-1.jpg" alt="Montura cuadrada de acetato negro mate sobre un estante de roble" width="1600" height="900" decoding="async"></picture></figure>
+    <figure class="slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 6"><picture><source type="image/webp" srcset="img/reel-2-640.webp 640w, img/reel-2-1024.webp 1024w, img/reel-2-1600.webp 1600w, img/reel-2-2000.webp 2000w, img/reel-2-2720.webp 2720w" sizes="100vw"><img src="img/reel-2.jpg" alt="Montura panto de carey oscuro con remaches sobre un estante de roble" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
+    <figure class="slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 6"><picture><source type="image/webp" srcset="img/reel-3-640.webp 640w, img/reel-3-1024.webp 1024w, img/reel-3-1600.webp 1600w, img/reel-3-2000.webp 2000w, img/reel-3-2720.webp 2720w" sizes="100vw"><img src="img/reel-3.jpg" alt="Montura de acetato transparente sobre un estante de roble" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
+    <figure class="slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 6"><picture><source type="image/webp" srcset="img/reel-4-640.webp 640w, img/reel-4-1024.webp 1024w, img/reel-4-1600.webp 1600w, img/reel-4-2000.webp 2000w, img/reel-4-2720.webp 2720w" sizes="100vw"><img src="img/reel-4.jpg" alt="Montura redonda de metal dorado fino sobre un estante de roble" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
+    <figure class="slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 6"><picture><source type="image/webp" srcset="img/reel-5-640.webp 640w, img/reel-5-1024.webp 1024w, img/reel-5-1600.webp 1600w, img/reel-5-2000.webp 2000w, img/reel-5-2720.webp 2720w" sizes="100vw"><img src="img/reel-5.jpg" alt="Montura de aros negros con puente y varillas doradas sobre un estante de roble" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
+    <figure class="slide" role="group" aria-roledescription="diapositiva" aria-label="6 de 6"><picture><source type="image/webp" srcset="img/reel-6-640.webp 640w, img/reel-6-1024.webp 1024w, img/reel-6-1600.webp 1600w, img/reel-6-2000.webp 2000w, img/reel-6-2720.webp 2720w" sizes="100vw"><img src="img/reel-6.jpg" alt="Montura redondeada de carey miel sobre un estante de roble" width="1600" height="900" loading="lazy" decoding="async"></picture></figure>
+  </div>
+  <div class="wrap reel-ui">
+    <p class="reel-cap" aria-live="off"><span class="reel-n">01 / 06</span><span class="reel-name">Acetato negro mate</span></p>
+    <div class="reel-ctl"><div class="reel-dots"><button type="button" class="reel-dot" aria-label="Montura 1: Acetato negro mate" aria-current="true"><i></i></button><button type="button" class="reel-dot" aria-label="Montura 2: Carey havana"><i></i></button><button type="button" class="reel-dot" aria-label="Montura 3: Acetato cristal"><i></i></button><button type="button" class="reel-dot" aria-label="Montura 4: Metal dorado"><i></i></button><button type="button" class="reel-dot" aria-label="Montura 5: Negro y dorado"><i></i></button><button type="button" class="reel-dot" aria-label="Montura 6: Carey miel"><i></i></button></div><button type="button" class="reel-pause" aria-label="Pausar carrusel"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M4.5 3h2.25v10H4.5zM9.25 3h2.25v10H9.25z"/><path class="i-play" d="M5 2.8v10.4L13.2 8z"/></svg></button></div>
+  </div>
+</div>
   <div class="wrap">
     <div class="tiles">
       <article class="tile">
@@ -596,6 +633,59 @@ if(steps){
   addEventListener('scroll',tick,{passive:true});
   addEventListener('resize',()=>{measure();tick()});
   document.fonts&&document.fonts.ready.then(()=>{measure();tick()});
+}
+}
+
+// Carrusel de monturas
+{
+const reel=document.querySelector('.reel');
+if(reel){
+  const slides=[...reel.querySelectorAll('.slide')],dots=[...reel.querySelectorAll('.reel-dot')];
+  const names=reel.dataset.names.split('|'),cap=reel.querySelector('.reel-cap'),pauseBtn=reel.querySelector('.reel-pause');
+  const track=reel.querySelector('.reel-track');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=0,userPaused=reduce,hover=false,focus=false,visible=false;
+  const pad=n=>String(n).padStart(2,'0');
+  const go=n=>{
+    n=(n+slides.length)%slides.length;if(n===cur)return;
+    const img=slides[cur].querySelector('img');
+    img.style.transform=getComputedStyle(img).transform; // congela el acercamiento mientras se desvanece
+    setTimeout(()=>{img.style.transform=''},950);
+    slides[cur].classList.remove('is-on');dots[cur].removeAttribute('aria-current');
+    cur=n;slides[cur].classList.add('is-on');dots[cur].setAttribute('aria-current','true');
+    cap.querySelector('.reel-n').textContent=pad(cur+1)+' / '+pad(slides.length);
+    cap.querySelector('.reel-name').textContent=names[cur];
+    slides[(cur+1)%slides.length].querySelector('img').loading='eager';
+  };
+  const sync=()=>{
+    reel.classList.toggle('is-paused',userPaused||hover||focus||!visible||document.hidden);
+    reel.classList.toggle('is-held',userPaused);
+    pauseBtn.setAttribute('aria-label',userPaused?'Reproducir carrusel':'Pausar carrusel');
+    cap.setAttribute('aria-live',userPaused?'polite':'off');
+  };
+  dots.forEach((d,i)=>{
+    d.addEventListener('click',()=>go(i));
+    d.querySelector('i').addEventListener('animationend',()=>{if(i===cur&&!userPaused)go(cur+1)});
+  });
+  pauseBtn.addEventListener('click',()=>{userPaused=!userPaused;sync()});
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    track.addEventListener('pointerenter',()=>{hover=true;sync()});
+    track.addEventListener('pointerleave',()=>{hover=false;sync()});
+  }
+  reel.addEventListener('focusin',()=>{focus=true;sync()});
+  reel.addEventListener('focusout',e=>{if(!reel.contains(e.relatedTarget)){focus=false;sync()}});
+  reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)});
+  document.addEventListener('visibilitychange',sync);
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)slides[1].querySelector('img').loading='eager';sync()},{threshold:.35}).observe(reel);
+  // Deslizar con el dedo
+  let x0=null,y0=0;
+  track.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
+  track.addEventListener('pointerup',e=>{
+    if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1));
+  });
+  track.addEventListener('pointercancel',()=>{x0=null});
+  sync();
 }
 }
 </script>

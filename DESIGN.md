@@ -171,6 +171,7 @@ Son dos, y ninguno secuestra el scroll.
   - Soporte para `forced-colors`.
   - Con el texto al 200 % no hay desbordes: la nav pasa a varias líneas, los botones y títulos se ajustan, y las marcas quedan en una sola columna.
 - **Hero en celular y tableta (<1200 px):** las gafas quedan de fondo, arriba, con una altura de `min(100vw, 52svh)`, y se funden con `--sand`. El título, el texto, el botón y el 10 % se apoyan abajo, dentro de la primera pantalla (`min-height: 100svh - nav`). En celular horizontal, la foto mide el 58 % de la altura.
+- **Carrusel de la colección:** seis fotos, una montura cada una (misma pared crema, estante de roble y luz de mañana). Cambia solo cada 6 s con fundido de 900 ms (`--ease-in-out`) y un acercamiento lineal hasta `scale(1.05)`. La barra de la montura activa marca el tiempo. Se pausa con el mouse encima, con el foco dentro, fuera de pantalla, con la pestaña oculta o con el botón de pausa. Con "reducir movimiento" no avanza solo. Se puede deslizar con el dedo o usar las flechas del teclado.
 - **Nav:** por debajo de 400 px se oculta el ícono de gafas, y por debajo de 360 px se compactan los márgenes y el botón.
 - **Carga:** la imagen del hero es lo que más tarda en pintarse y se carga con `fetchpriority=high`. Las fuentes van precargadas y los logos de marcas se cargan solo al acercarse a ellos.
 - Capturas de antes y después en `../capturas/` (fuera del repositorio).
