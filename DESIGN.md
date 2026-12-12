@@ -129,9 +129,18 @@ Reglas:
 - El revelado `.rv` queda de forma provisional y se revisa en la Fase 4.
 - Con `prefers-reduced-motion` se desactivan el revelado, el scroll suave y las transiciones de botón.
 
-## Momento de scroll (Fase 3)
+## Momentos de scroll (Fase 3)
 
-Es un solo momento, y sin secuestrar el scroll: en «Contigo hasta el último ajuste», una línea coral une los cuatro pasos a medida que se baja.
+Son dos, y ninguno secuestra el scroll.
+
+**1. Gafas del hero.** Al bajar, la foto de las gafas baja más despacio que el texto y se acerca.
+
+- Valores: escala de 1.04 a 1.34 y desplazamiento de hasta el 14 % de la altura de la foto. Están calculados para que el borde de la foto nunca quede a la vista.
+- En celular, el avance se mide sobre la foto y esta se recorta en su propia caja.
+- En escritorio, el zoom crece hacia la derecha (origen a la izquierda) para no taparle el texto.
+- Con movimiento reducido se desactiva, porque el parallax y el zoom pueden marear.
+
+**2. Línea de los pasos.** En «Contigo hasta el último ajuste», una línea coral une los cuatro pasos a medida que se baja.
 
 - Cada número se rellena de coral cuando la línea lo alcanza, con el punto de referencia al 62 % de la altura de la pantalla.
 - No fija la sección ni cambia la velocidad del scroll.
