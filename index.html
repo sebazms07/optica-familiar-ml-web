@@ -3,8 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Óptica Familiar ML · Rediseño</title>
-<meta name="claude:search" content="Propuesta de rediseño de la página de inicio de una óptica en Manizales, con estilo fotográfico, sobrio y premium inspirado en Apple. Muestra examen visual, monturas, lentes de sol y de contacto, salud visual y un agendador de citas que arma el mensaje para WhatsApp. Landing page de óptica, sitio web de optometría.">
+<title>Óptica Familiar ML · Examen visual, gafas y lentes en Manizales</title>
+<meta name="description" content="Óptica en el centro de Manizales: examen visual completo, monturas de marca, gafas de sol y lentes de contacto para toda la familia. Agenda tu cita por WhatsApp y obtén 10% de descuento en la primera.">
+<link rel="canonical" href="https://sebazms07.github.io/optica-familiar-ml-web/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Óptica Familiar ML">
+<meta property="og:title" content="Óptica Familiar ML · Ve la vida con claridad">
+<meta property="og:description" content="Examen visual, monturas, gafas de sol y lentes de contacto en el centro de Manizales. 10% de descuento en tu primera cita.">
+<meta property="og:url" content="https://sebazms07.github.io/optica-familiar-ml-web/">
+<meta property="og:image" content="https://sebazms07.github.io/optica-familiar-ml-web/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gafas de acetato azul oscuro sobre fondo claro">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Optician",
+  "name": "Óptica Familiar ML",
+  "url": "https://sebazms07.github.io/optica-familiar-ml-web/",
+  "image": "https://sebazms07.github.io/optica-familiar-ml-web/img/tienda.jpg",
+  "logo": "https://sebazms07.github.io/optica-familiar-ml-web/img/apple-touch-icon.png",
+  "telephone": "+573106369958",
+  "email": "opticafamiliarml@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle 21 # 23-48",
+    "addressLocality": "Manizales",
+    "addressRegion": "Caldas",
+    "addressCountry": "CO"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "opens": "09:00",
+    "closes": "18:00"
+  }],
+  "sameAs": [
+    "https://www.instagram.com/opticafamiliarml/",
+    "https://www.facebook.com/opticafamiliarm"
+  ]
+}
+</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#000000);--bg-2:light-dark(#f5f5f7,#161617);--cell:light-dark(#ffffff,#1c1c1e);
@@ -20,6 +66,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{margin:0;background:var(--bg);color:var(--label);font:17px/1.47 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
+picture{display:contents}picture source{display:none}
 a{color:var(--accent-text);text-decoration:none}
 h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.06}
 p{margin:0}
@@ -42,13 +89,25 @@ nav .wrap{display:flex;align-items:center;gap:28px;height:52px}
 nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
 nav ul a{color:var(--label);opacity:.8;font-size:13px}nav ul a:hover{opacity:1}
 nav .btn{min-height:32px;padding:0 14px;font-size:13px}
-@media(max-width:800px){nav ul{display:none}nav .btn{margin-left:auto}}
+.menu-btn{display:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--label);cursor:pointer;border-radius:10px;align-items:center;justify-content:center}
+.menu-btn svg{width:22px;height:22px}
+.menu-btn .x{display:none}
+nav.open .menu-btn .x{display:block}nav.open .menu-btn .bars{display:none}
+@media(max-width:800px){
+ nav .wrap{gap:12px}
+ nav .btn{margin-left:auto}
+ .menu-btn{display:inline-flex}
+ nav ul{display:none;position:absolute;top:52px;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:8px 22px 18px;background:var(--bg);border-bottom:1px solid var(--sep);box-shadow:0 18px 30px rgba(0,0,0,.18)}
+ nav.open ul{display:flex}
+ nav ul li{border-bottom:1px solid var(--sep)}nav ul li:last-child{border-bottom:0}
+ nav ul a{display:flex;align-items:center;min-height:52px;font-size:19px;font-weight:500;opacity:1}
+}
 
 /* Hero */
 .hero{position:relative;background:linear-gradient(180deg,#e2ddd3,#ece8e1 55%,#f5f4ef);color:#1d1d1f;overflow:hidden;min-height:min(80vh,680px);display:flex;align-items:center;padding:0}
-.hero picture,.hero>img{position:absolute;inset:0;width:100%;height:100%}
-.hero>img{object-fit:cover;object-position:62% 50%}
-@media(min-width:1200px){.hero>img{left:auto;right:0;width:64%;object-position:100% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%)}}
+.hero>picture>img{position:absolute;inset:0;width:100%;height:100%}
+.hero>picture>img{object-fit:cover;object-position:62% 50%}
+@media(min-width:1200px){.hero>picture>img{left:auto;right:0;width:64%;object-position:100% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%)}}
 .hero .txt{max-width:440px}
 .hero .wrap{position:relative;width:100%}
 .hero .txt{max-width:520px;padding:80px 0}
@@ -60,10 +119,10 @@ nav .btn{min-height:32px;padding:0 14px;font-size:13px}
 .promo{margin-top:28px;font-size:14px;color:#5e5e63}.promo b{color:#1d1d1f;font-weight:600}
 @media(max-width:1199px){
  .hero{display:block;min-height:0}
- .hero>img{position:static;height:auto;aspect-ratio:16/9;object-position:80% 50%}
+ .hero>picture>img{position:static;height:auto;aspect-ratio:16/9;object-position:80% 50%}
 }
 @media(max-width:760px){
- .hero>img{aspect-ratio:1/1;object-position:90% 50%}
+ .hero>picture>img{aspect-ratio:1/1;object-position:90% 50%}
  .hero .txt{padding:48px 0 8px}
 }
 
@@ -87,7 +146,7 @@ figcaption{font-size:13px;color:var(--label-2);margin-top:12px}
 .coll{background:var(--bg-2);padding-bottom:0}
 .coll .head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
 .coll .wide{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 52%}
-@media(max-width:760px){.coll .wide{aspect-ratio:16/10;object-position:50% 75%}}
+@media(max-width:760px){.coll .wide{aspect-ratio:4/3;object-position:50% 45%}}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .tile{background:var(--cell);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
 .tile img{width:100%;aspect-ratio:4/5;object-fit:cover}
@@ -98,20 +157,19 @@ figcaption{font-size:13px;color:var(--label-2);margin-top:12px}
 
 .brands{margin-top:72px;text-align:center}
 .brands ul{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.brands li{background:var(--cell);border-radius:18px;height:104px;display:flex;align-items:center;justify-content:center;padding:0 18px}
-.brands li img{max-height:42px;max-width:100%;width:auto;filter:grayscale(1);opacity:.72;transition:filter .3s,opacity .3s}
-.brands li img.sq{max-height:48px}
-.brands li img.ess{opacity:1;filter:grayscale(1) contrast(1.6) brightness(.8)}
-.brands li:hover img{filter:none;opacity:1}
-.wm{color:var(--label);opacity:.72;line-height:1;text-align:center}
+/* Logos en tarjetas claras siempre: las marcas están diseñadas para fondo blanco */
+.brands li{background:#fff;border:1px solid light-dark(var(--sep),transparent);border-radius:18px;height:104px;display:flex;align-items:center;justify-content:center;padding:0 18px}
+.brands li img{max-height:44px;max-width:100%;width:auto}
+.brands li img.sq{max-height:64px}
+.wm{color:#1d1d1f;line-height:1;text-align:center}
 .wm.vogue{font:700 30px/1 "Didot","Bodoni 72","Bodoni MT",Georgia,serif;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;gap:4px}
-.wm.vogue small{font:500 11px/1 var(--font);letter-spacing:.28em;text-transform:uppercase}
+.wm.vogue small{font:600 12px/1 var(--font);letter-spacing:.28em;text-transform:uppercase}
 .wm.jm{font:400 24px/1 "Didot","Bodoni 72","Bodoni MT",Georgia,serif;letter-spacing:.02em;white-space:nowrap}
 @media(max-width:900px){.brands ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.brands ul{grid-template-columns:repeat(2,minmax(0,1fr))}.brands li{height:88px}.wm.jm{font-size:19px}.wm.vogue{font-size:26px}}
 /* Salud */
 .health{position:relative;background:#0c1626;color:#f5f5f7;overflow:hidden;padding:0}
-.health>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 50%}
+.health>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 50%}
 .health .wrap{position:relative;display:flex;justify-content:flex-end}
 .health .txt{max-width:500px;padding:140px 0}
 .health .k{color:#f5a28c}
@@ -119,7 +177,7 @@ figcaption{font-size:13px;color:var(--label-2);margin-top:12px}
 .health .list{border-color:rgba(255,255,255,.18)}
 .health .list li{border-color:rgba(255,255,255,.18)}
 @media(max-width:860px){
- .health>img{position:static;height:auto;aspect-ratio:16/10;object-position:18% 50%}
+ .health>picture>img{position:static;height:auto;aspect-ratio:16/10;object-position:18% 50%}
  .health .txt{padding:48px 0 96px}
 }
 
@@ -143,6 +201,9 @@ input::placeholder,textarea::placeholder{color:var(--label-2)}
 textarea{padding:12px 14px;resize:vertical;line-height:1.4}
 .opt{font-weight:400;color:var(--label-2);font-size:13px;margin-left:6px}
 .note{font-size:13px;color:var(--label-2);margin-top:16px}
+.err{display:none;font-size:14px;color:var(--accent-text);margin-top:8px}
+.field.bad .err{display:block}
+.field.bad input{box-shadow:inset 0 0 0 2px var(--accent)}
 .contact{list-style:none;padding:0;margin:36px 0 0;border-top:1px solid var(--sep)}
 .contact li{padding:16px 0;border-bottom:1px solid var(--sep)}
 .contact span{display:block;font-size:13px;color:var(--label-2);margin-bottom:2px}
@@ -150,8 +211,10 @@ textarea{padding:12px 14px;resize:vertical;line-height:1.4}
 /* Ubicación */
 .where{text-align:center}
 .where .addr{font-size:clamp(40px,7vw,88px);font-weight:600;letter-spacing:-.035em;line-height:1;margin:18px 0 14px}
-.where .store{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 55%;border-radius:24px;margin-top:64px}
-@media(max-width:760px){.where .store{aspect-ratio:4/3;margin-top:48px}}
+.where .visit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;margin-top:64px}
+.where .store{width:100%;height:100%;min-height:420px;object-fit:cover;object-position:50% 55%;border-radius:24px}
+.where .map{width:100%;height:100%;min-height:420px;border:0;border-radius:24px;background:var(--bg-2)}
+@media(max-width:860px){.where .visit{grid-template-columns:minmax(0,1fr);margin-top:48px}.where .store{min-height:0;height:auto;aspect-ratio:4/3}.where .map{min-height:0;aspect-ratio:4/3}}
 .where .hours{margin-top:20px;font-size:17px;color:var(--label-2)}.where .hours b{color:var(--label);font-weight:600}.where .hours span{margin:0 8px}
 .where .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 
@@ -159,6 +222,11 @@ footer{background:var(--bg-2);padding:28px 0 44px;font-size:13px;color:var(--lab
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--sep);padding-top:20px}
 footer a{color:var(--label-2)}footer a:hover{color:var(--label)}
 
+.wa-float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s var(--ease),opacity .3s}
+.wa-float:hover{transform:scale(1.06)}
+.wa-float svg{width:30px;height:30px}
+.wa-float.hide{opacity:0;pointer-events:none;transform:translateY(12px)}
+footer{padding-bottom:96px}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
@@ -172,18 +240,22 @@ footer a{color:var(--label-2)}footer a:hover{color:var(--label)}
       <svg viewBox="0 0 34 16" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><circle cx="26" cy="8" r="6.5"/><path d="M14.5 7q2.5-2 5 0"/></svg>
       Óptica Familiar ML
     </a>
-    <ul>
+    <ul id="menu">
       <li><a href="#examen">Examen visual</a></li>
       <li><a href="#coleccion">Colección</a></li>
       <li><a href="#salud">Salud visual</a></li>
       <li><a href="#ubicacion">Ubicación</a></li>
     </ul>
     <a class="btn pri" href="#agenda">Agendar cita</a>
+    <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+      <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
 </nav>
 
 <header class="hero" id="inicio">
-  <img src="img/hero.jpg" alt="Gafas de acetato azul oscuro sobre fondo claro" width="2000" height="1125" fetchpriority="high">
+  <picture><source type="image/webp" srcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1600.webp 1600w, img/hero-2000.webp 2000w" sizes="(min-width:1200px) 64vw, 100vw"><img src="img/hero.jpg" alt="Gafas de acetato azul oscuro sobre fondo claro" width="2000" height="1125" fetchpriority="high"></picture>
   <div class="wrap">
     <div class="txt">
       <p class="loc">Óptica Familiar ML · Manizales</p>
@@ -206,7 +278,7 @@ footer a{color:var(--label-2)}footer a:hover{color:var(--label)}
 
 <section id="examen" style="padding-top:0">
   <div class="wrap split">
-    <figure class="media rv"><img class="tall" src="img/consultorio.jpg" alt="Consultorio de optometría de Óptica Familiar ML con foróptero y equipo de diagnóstico" width="1500" height="2000" loading="lazy"><figcaption>Nuestro consultorio en Manizales.</figcaption></figure>
+    <figure class="media rv"><picture><source type="image/webp" srcset="img/consultorio-640.webp 640w, img/consultorio-1024.webp 1024w, img/consultorio-1500.webp 1500w" sizes="(max-width:860px) calc(100vw - 44px), 600px"><img class="tall" src="img/consultorio.jpg" alt="Consultorio de optometría de Óptica Familiar ML con foróptero y equipo de diagnóstico" width="1500" height="2000" loading="lazy"></picture><figcaption>Nuestro consultorio en Manizales.</figcaption></figure>
     <div class="rv">
       <p class="k">Examen visual especializado</p>
       <h2 class="h">Un diagnóstico preciso, sin afanes.</h2>
@@ -231,19 +303,19 @@ footer a{color:var(--label-2)}footer a:hover{color:var(--label)}
       <p class="lead" style="margin:0;max-width:440px">Monturas de las mejores marcas, gafas de sol con estilo y lentes de contacto para cada necesidad.</p>
     </div>
   </div>
-  <img class="wide rv" src="img/monturas.jpg" alt="Hilera de monturas de distintos estilos sobre un estante de madera" width="2000" height="1125" loading="lazy">
+  <picture><source media="(max-width:760px)" type="image/webp" srcset="img/monturas-movil-640.webp 640w, img/monturas-movil-1100.webp 1100w" sizes="100vw"><source media="(max-width:760px)" srcset="img/monturas-movil.jpg"><source type="image/webp" srcset="img/monturas-640.webp 640w, img/monturas-1024.webp 1024w, img/monturas-1600.webp 1600w, img/monturas-2000.webp 2000w" sizes="100vw"><img class="wide rv" src="img/monturas.jpg" alt="Hilera de monturas de distintos estilos sobre un estante de madera" width="2000" height="1125" loading="lazy"></picture>
   <div class="wrap" style="padding-top:22px;padding-bottom:120px">
     <div class="tiles">
       <article class="tile rv">
-        <img src="img/persona.jpg" alt="Mujer sonriente con gafas de carey" width="1500" height="2000" loading="lazy">
+        <picture><source type="image/webp" srcset="img/persona-640.webp 640w, img/persona-1024.webp 1024w, img/persona-1500.webp 1500w" sizes="(max-width:860px) calc(100vw - 44px), 380px"><img src="img/persona.jpg" alt="Mujer sonriente con gafas de carey" width="1500" height="2000" loading="lazy"></picture>
         <div><h3>Lentes a tu medida</h3><p>Formulación precisa y monturas para todas las edades, también para los más pequeños.</p></div>
       </article>
       <article class="tile rv">
-        <img src="img/sol.jpg" alt="Gafas de sol sobre piedra bajo luz directa" width="2000" height="2000" loading="lazy">
+        <picture><source type="image/webp" srcset="img/sol-640.webp 640w, img/sol-1024.webp 1024w, img/sol-1600.webp 1600w, img/sol-2000.webp 2000w" sizes="(max-width:860px) calc(100vw - 44px), 380px"><img src="img/sol.jpg" alt="Gafas de sol sobre piedra bajo luz directa" width="2000" height="2000" loading="lazy"></picture>
         <div><h3>Gafas de sol</h3><p>Protección para tus ojos, con el estilo que buscas.</p></div>
       </article>
       <article class="tile rv">
-        <img src="img/contacto.jpg" alt="Lente de contacto sobre la yema de un dedo" width="2000" height="2000" loading="lazy">
+        <picture><source type="image/webp" srcset="img/contacto-640.webp 640w, img/contacto-1024.webp 1024w, img/contacto-1600.webp 1600w, img/contacto-2000.webp 2000w" sizes="(max-width:860px) calc(100vw - 44px), 380px"><img src="img/contacto.jpg" alt="Lente de contacto sobre la yema de un dedo" width="2000" height="2000" loading="lazy"></picture>
         <div><h3>Lentes de contacto</h3><p>Opciones para cada necesidad, con la asesoría para usarlos bien.</p></div>
       </article>
     </div>
@@ -262,7 +334,7 @@ footer a{color:var(--label-2)}footer a:hover{color:var(--label)}
 </section>
 
 <section class="health" id="salud">
-  <img src="img/ojo.jpg" alt="Primer plano de un ojo humano" width="2000" height="1125" loading="lazy">
+  <picture><source type="image/webp" srcset="img/ojo-640.webp 640w, img/ojo-1024.webp 1024w, img/ojo-1600.webp 1600w, img/ojo-2000.webp 2000w" sizes="100vw"><img src="img/ojo.jpg" alt="Primer plano de un ojo humano" width="2000" height="1125" loading="lazy"></picture>
   <div class="wrap">
     <div class="txt rv">
       <p class="k">Salud visual</p>
@@ -279,7 +351,7 @@ footer a{color:var(--label-2)}footer a:hover{color:var(--label)}
 
 <section>
   <div class="wrap split rev">
-    <div class="media rv"><img src="img/ajuste.jpg" alt="Clienta probándose gafas nuevas en la óptica" width="2000" height="1500" loading="lazy"></div>
+    <div class="media rv"><picture><source type="image/webp" srcset="img/ajuste-640.webp 640w, img/ajuste-1024.webp 1024w, img/ajuste-1600.webp 1600w, img/ajuste-2000.webp 2000w" sizes="(max-width:860px) calc(100vw - 44px), 600px"><img src="img/ajuste.jpg" alt="Clienta probándose gafas nuevas en la óptica" width="2000" height="1500" loading="lazy"></picture></div>
     <div class="rv">
       <p class="k">Atención personalizada</p>
       <h2 class="h">Contigo hasta el último ajuste.</h2>
@@ -300,7 +372,8 @@ footer a{color:var(--label-2)}footer a:hover{color:var(--label)}
       <h2 class="h">Pide tu cita en segundos.</h2>
       <p class="lead">Escríbenos y acordamos contigo el día y la hora. <strong>Tu primera cita tiene 10% de descuento.</strong></p>
       <ul class="contact">
-        <li><span>WhatsApp y llamadas</span><a href="https://wa.me/573106369958" target="_blank" rel="noopener">+57 310 636 9958</a></li>
+        <li><span>WhatsApp</span><a href="https://wa.me/573106369958" target="_blank" rel="noopener">+57 310 636 9958</a></li>
+        <li><span>Llamadas</span><a href="tel:+573106369958">Llamar al +57 310 636 9958</a></li>
         <li><span>Correo</span><a href="mailto:opticafamiliarml@gmail.com">opticafamiliarml@gmail.com</a></li>
         <li><span>Dirección</span>Calle 21 # 23-48, Manizales, Caldas</li>
         <li><span>Horario</span>Lunes a sábado, 9:00 a. m. a 6:00 p. m. Domingo cerrado.</li>
@@ -308,7 +381,7 @@ footer a{color:var(--label-2)}footer a:hover{color:var(--label)}
     </div>
 
     <form class="card rv" id="f" novalidate>
-      <div class="field"><label for="nm" class="lbl">Nombre</label><input id="nm" autocomplete="name" placeholder="Tu nombre"></div>
+      <div class="field"><label for="nm" class="lbl">Nombre</label><input id="nm" autocomplete="name" placeholder="Tu nombre" required aria-describedby="nm-err"><p class="err" id="nm-err" aria-live="polite">Escribe tu nombre para saber a quién atender.</p></div>
       <div class="field"><label for="ms" class="lbl">¿En qué te ayudamos? <span class="opt">Opcional</span></label><textarea id="ms" rows="3" placeholder="Por ejemplo: quiero un examen visual o ver monturas."></textarea></div>
       <a class="btn pri" id="wa" href="https://wa.me/573106369958" target="_blank" rel="noopener" style="width:100%">Pedir cita por WhatsApp</a>
       <p class="note">Se abre WhatsApp con tu mensaje listo para enviar. Te respondemos para acordar el día y la hora.</p>
@@ -327,7 +400,9 @@ footer a{color:var(--label-2)}footer a:hover{color:var(--label)}
       <a class="btn ghost" href="https://wa.me/573106369958" target="_blank" rel="noopener">Escríbenos por WhatsApp ›</a>
     </div>
   </div>
-  <div class="wrap"><img class="store rv" src="img/tienda.jpg" alt="Interior de la tienda de Óptica Familiar ML con exhibidores iluminados de monturas" width="2000" height="1125" loading="lazy"></div>
+  <div class="wrap visit rv"><picture><source type="image/webp" srcset="img/tienda-640.webp 640w, img/tienda-1024.webp 1024w, img/tienda-1600.webp 1600w, img/tienda-2000.webp 2000w" sizes="(max-width:860px) calc(100vw - 44px), 680px"><img class="store" src="img/tienda.jpg" alt="Interior de la tienda de Óptica Familiar ML con exhibidores iluminados de monturas" width="2000" height="1125" loading="lazy"></picture>
+    <iframe class="map" title="Mapa: Óptica Familiar ML, Calle 21 # 23-48, Manizales" src="https://www.google.com/maps?q=Calle+21+%2323-48,+Manizales,+Caldas,+Colombia&amp;hl=es&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
 </section>
 
 <footer>
@@ -336,6 +411,10 @@ footer a{color:var(--label-2)}footer a:hover{color:var(--label)}
     <span><a href="https://www.instagram.com/opticafamiliarml/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/opticafamiliarm" target="_blank" rel="noopener">Facebook</a> · <a href="https://wa.me/573106369958" target="_blank" rel="noopener">WhatsApp</a></span>
   </div>
 </footer>
+
+<a class="wa-float" href="https://wa.me/573106369958" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+</a>
 
 <script>
 {
@@ -349,6 +428,28 @@ const upd=()=>{
 };
 $('#nm').addEventListener('input',upd);$('#ms').addEventListener('input',upd);upd();
 $('#f').addEventListener('submit',e=>e.preventDefault());
+
+// Validación: pedimos el nombre antes de abrir WhatsApp
+const nmField=$('#nm').closest('.field');
+$('#wa').addEventListener('click',e=>{
+  if($('#nm').value.trim())return;
+  e.preventDefault();
+  nmField.classList.add('bad');$('#nm').setAttribute('aria-invalid','true');$('#nm').focus();
+});
+$('#nm').addEventListener('input',()=>{if($('#nm').value.trim()){nmField.classList.remove('bad');$('#nm').removeAttribute('aria-invalid')}});
+
+// Menú móvil
+const nav=$('nav'),mb=$('.menu-btn');
+const setMenu=open=>{nav.classList.toggle('open',open);mb.setAttribute('aria-expanded',open);mb.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')};
+mb.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+nav.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);mb.focus()}});
+document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))setMenu(false)});
+
+// Botón flotante de WhatsApp: se oculta en el hero y en la sección de agenda
+const fab=$('.wa-float'),seen=new Map();
+const fio=new IntersectionObserver(es=>{es.forEach(x=>seen.set(x.target,x.isIntersecting));fab.classList.toggle('hide',[...seen.values()].some(Boolean))},{threshold:.15});
+fio.observe($('#inicio'));fio.observe($('#agenda'));
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 }
