@@ -238,14 +238,14 @@ main>section.coll{background:var(--paper-2);padding-bottom:var(--section)}
 .reel-ctl{display:flex;align-items:center;gap:var(--s-2)}
 .reel-dots{display:flex}
 .reel-dot{width:2.75rem;height:2.75rem;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
-.reel-dot i{display:block;width:2rem;height:2px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.reel-dot i{display:block;width:2rem;height:2px;border-radius:2px;background:var(--field-line);position:relative;overflow:hidden}
 .reel-dot i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
 .reel-dot[aria-current] i::after{animation:reel-fill var(--reel-t) linear forwards}
 @keyframes reel-fill{to{transform:scaleX(1)}}
 .reel-pause{width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
 .reel-pause path{fill:currentColor}.reel-pause .i-play,.reel.is-paused.is-held .reel-pause .i-pause{display:none}.reel.is-paused.is-held .reel-pause .i-play{display:inline}
 .reel.is-paused .reel-dot i::after,.reel.is-paused .slide img{animation-play-state:paused}
-@media(hover:hover) and (pointer:fine){.reel-dot:hover i{background:var(--field-line)}.reel-pause:hover{border-color:var(--field-line)}}
+@media(hover:hover) and (pointer:fine){.reel-dot:hover i{background:var(--ink-3)}.reel-pause:hover{border-color:var(--field-line)}}
 @media(max-width:760px){.reel-track{aspect-ratio:4/3}.reel-dot{width:2.25rem}.reel-dot i{width:1.5rem}}
 @media(prefers-reduced-motion:reduce){.slide{transition-duration:200ms}.slide.is-on img{animation:none}.reel-dot[aria-current] i::after{animation:none;transform:scaleX(1)}}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5);margin-top:var(--s-5)}
