@@ -171,7 +171,7 @@ Son dos, y ninguno secuestra el scroll.
   - Soporte para `forced-colors`.
   - Con el texto al 200 % no hay desbordes: la nav pasa a varias líneas, los botones y títulos se ajustan, y las marcas quedan en una sola columna.
 - **Hero en celular y tableta (<1200 px):** las gafas quedan de fondo, arriba, con una altura de `min(100vw, 52svh)`, y se funden con `--sand`. El título, el texto, el botón y el 10 % se apoyan abajo, dentro de la primera pantalla (`min-height: 100svh - nav`). En celular horizontal, la foto mide el 58 % de la altura.
-- **Estante de la colección:** con mouse, la montura bajo el cursor se acerca en una tarjeta (`scale(1.6)`, 300 ms `--ease-out`, origen abajo) y el resto se atenúa al 45 %. Es decorativo (`aria-hidden`) y no existe en pantallas táctiles. Coordenadas en píxeles de la foto original de 2000×1125.
+- **Estante de la colección:** con mouse, la montura bajo el cursor se acerca en una tarjeta (`scale(1.6)`, 300 ms `--ease-out`, origen abajo) y el resto se atenúa al 45 %. Es decorativo (`aria-hidden`) y no existe en pantallas táctiles. Coordenadas en píxeles de la foto a 2000×1125 (la fuente es de 2720×1530, mismo encuadre).
 - **Nav:** por debajo de 400 px se oculta el ícono de gafas, y por debajo de 360 px se compactan los márgenes y el botón.
 - **Carga:** la imagen del hero es lo que más tarda en pintarse y se carga con `fetchpriority=high`. Las fuentes van precargadas y los logos de marcas se cargan solo al acercarse a ellos.
 - Capturas de antes y después en `../capturas/` (fuera del repositorio).
