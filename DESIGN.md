@@ -162,3 +162,14 @@ Son dos, y ninguno secuestra el scroll.
 - Sin JavaScript, la lista se ve igual que antes.
 - Con movimiento reducido se conserva, porque es el visitante quien lo mueve con el scroll.
 - Se descartó un hero fijado con secuencia de cuadros: retrasaría el botón de agendar varias pantallas en celular.
+
+## Cierre (Fase 5)
+
+- **Celular:** sin el destello gris al tocar y con `touch-action: manipulation`. Los botones no se seleccionan al dejar presionado y los enlaces responden con `:active`. El hero usa `svh`, y los márgenes respetan la muesca (`viewport-fit=cover` con `env(safe-area-inset-*)`).
+- **Robustez:**
+  - El botón flotante oculto queda `inert` y con `aria-hidden`.
+  - Soporte para `forced-colors`.
+  - Con el texto al 200 % no hay desbordes: la nav pasa a varias líneas, los botones y títulos se ajustan, y las marcas quedan en una sola columna.
+- **Celular horizontal:** la foto del hero se limita al 55 % de la altura de la pantalla, para que el título se vea sin hacer scroll.
+- **Carga:** la imagen del hero es lo que más tarda en pintarse y se carga con `fetchpriority=high`. Las fuentes van precargadas y los logos de marcas se cargan solo al acercarse a ellos.
+- Capturas de antes y después en `../capturas/` (fuera del repositorio).
