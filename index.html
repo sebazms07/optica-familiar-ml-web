@@ -173,7 +173,8 @@ nav.open .menu-btn .x{display:block}nav.open .menu-btn .bars{display:none}
  @media(hover:hover) and (pointer:fine){nav ul a:hover{color:var(--coral-text)}}
 }
 @media(max-width:480px){nav .wrap{gap:var(--s-2)}.brand{font-size:1rem;gap:.375rem}.brand svg{width:1.625rem}nav .btn{padding:0 var(--s-3);font-size:.9375rem}}
-@media(max-width:360px){nav .wrap{padding-inline:1rem}.brand{font-size:.9375rem}.brand svg{display:none}}
+@media(max-width:400px){.brand svg{display:none}}
+@media(max-width:360px){nav .wrap{padding-inline:.875rem;column-gap:.375rem}.brand{font-size:.9375rem}nav .btn{padding:0 .625rem;font-size:.875rem}.menu-btn{margin-right:-.75rem}}
 
 /* ============ Hero ============ */
 .hero{position:relative;background:linear-gradient(180deg,#e6ddcf,var(--sand) 55%,#f3eee5);overflow:hidden;min-height:min(82svh,44rem);display:flex;align-items:center}
@@ -187,17 +188,17 @@ nav.open .menu-btn .x{display:block}nav.open .menu-btn .bars{display:none}
 .hero .cta{display:flex;gap:var(--s-4);align-items:center;flex-wrap:wrap;margin-top:var(--s-6)}
 .promo{display:inline-block;margin-top:var(--s-5);padding:var(--s-2) var(--s-4);border-radius:var(--r-pill);background:var(--coral-soft);color:var(--ink);font-size:var(--fs-small)}
 .promo b{color:var(--coral-text)}
+/* Celular y tableta: las gafas quedan de fondo arriba y el texto se apoya abajo, sobre un fundido */
 @media(max-width:1199px){
- .hero{display:block;min-height:0}
- .hero>picture{display:block;overflow:hidden}
- .hero>picture>img{position:static;height:auto;aspect-ratio:16/9;object-position:80% 50%}
- .hero .txt{max-width:40rem}
+ .hero{--ph:min(100vw,52svh);display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - 4rem);background:var(--sand)}
+ .hero>picture{display:block;position:absolute;top:calc(var(--ph) * -.06);left:0;right:0;height:var(--ph);overflow:hidden}
+ .hero>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 50%}
+ .hero::after{content:"";position:absolute;left:0;right:0;top:calc(var(--ph) * .6);height:calc(var(--ph) * .4 + 1px);background:linear-gradient(180deg,rgba(235,227,214,0),rgba(235,227,214,.9) 55%,var(--sand));pointer-events:none}
+ .hero .wrap{z-index:1}
+ .hero .txt{max-width:40rem;padding:calc(var(--ph) * .64) 0 var(--s-7)}
 }
-@media(max-width:1199px) and (orientation:landscape) and (max-height:560px){.hero>picture>img{aspect-ratio:auto;height:55svh;object-position:80% 50%}.hero .txt{padding:var(--s-5) 0 var(--s-6)}}
-@media(max-width:760px){
- .hero>picture>img{aspect-ratio:1/1;object-position:90% 50%}
- .hero .txt{padding:var(--s-6) 0 var(--s-7)}
-}
+@media(max-width:1199px) and (orientation:landscape) and (max-height:560px){.hero{--ph:58svh;min-height:0}.hero .txt{padding:calc(var(--ph) * .8) 0 var(--s-6)}}
+@media(max-width:760px){.hero>picture>img{object-position:90% 50%}}
 
 /* ============ Frase de valor ============ */
 main>section.statement{padding-bottom:var(--s-8)}

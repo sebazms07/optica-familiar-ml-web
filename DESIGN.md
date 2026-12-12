@@ -170,6 +170,7 @@ Son dos, y ninguno secuestra el scroll.
   - El botón flotante oculto queda `inert` y con `aria-hidden`.
   - Soporte para `forced-colors`.
   - Con el texto al 200 % no hay desbordes: la nav pasa a varias líneas, los botones y títulos se ajustan, y las marcas quedan en una sola columna.
-- **Celular horizontal:** la foto del hero se limita al 55 % de la altura de la pantalla, para que el título se vea sin hacer scroll.
+- **Hero en celular y tableta (<1200 px):** las gafas quedan de fondo, arriba, con una altura de `min(100vw, 52svh)`, y se funden con `--sand`. El título, el texto, el botón y el 10 % se apoyan abajo, dentro de la primera pantalla (`min-height: 100svh - nav`). En celular horizontal, la foto mide el 58 % de la altura.
+- **Nav:** por debajo de 400 px se oculta el ícono de gafas, y por debajo de 360 px se compactan los márgenes y el botón.
 - **Carga:** la imagen del hero es lo que más tarda en pintarse y se carga con `fetchpriority=high`. Las fuentes van precargadas y los logos de marcas se cargan solo al acercarse a ellos.
 - Capturas de antes y después en `../capturas/` (fuera del repositorio).
