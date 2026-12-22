@@ -206,11 +206,11 @@ nav.open .menu-btn .x{display:block}nav.open .menu-btn .bars{display:none}
 .reel-dot{width:2.75rem;height:2.75rem;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}
 .reel-dot i{position:relative;width:1.5rem;height:1.5rem;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(15,26,40,.16);transition:transform var(--dur-fast) var(--ease-out)}
 .reel-dot:nth-child(1) i{background:radial-gradient(circle at 34% 28%,#55585c,#1b1c1e 62%)}
-.reel-dot:nth-child(2) i{background:url(img/pasos/veta-havana.webp) center/cover}
+.reel-dot:nth-child(2) i{background:radial-gradient(circle at 28% 30%,#a04c1a 0,transparent 34%),radial-gradient(circle at 76% 62%,#8a3c14 0,transparent 38%),radial-gradient(circle at 36% 88%,#6b2c10 0,transparent 30%),#24110a}
 .reel-dot:nth-child(3) i{background:linear-gradient(135deg,#fff 18%,#dfe3e4 46%,#f8f9f9 58%,#cfd5d7)}
 .reel-dot:nth-child(4) i{background:linear-gradient(135deg,#f0dcae,#c29a54 45%,#ecd49c 62%,#a67c38)}
 .reel-dot:nth-child(5) i{background:linear-gradient(135deg,#1b1c1e 50%,#d3ae69 50%)}
-.reel-dot:nth-child(6) i{background:url(img/pasos/veta-miel.webp) center/cover}
+.reel-dot:nth-child(6) i{background:radial-gradient(circle at 30% 26%,#eeb65a 0,transparent 40%),radial-gradient(circle at 78% 70%,#e09a3c 0,transparent 36%),radial-gradient(circle at 76% 22%,#6e300e 0,transparent 34%),radial-gradient(circle at 26% 80%,#7c3810 0,transparent 34%),#b5601c}
 @property --p{syntax:"<percentage>";inherits:false;initial-value:100%}
 .reel-dot i::after{content:"";position:absolute;inset:-.3125rem;border-radius:50%;opacity:0;background:conic-gradient(var(--ink) var(--p),rgba(15,26,40,.2) 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
 .reel-dot[aria-current] i::after{opacity:1;animation:reel-fill var(--reel-t) linear forwards}
