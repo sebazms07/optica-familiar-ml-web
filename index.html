@@ -308,8 +308,18 @@ nav.open .menu-btn .x{display:block}nav.open .menu-btn .bars{display:none}
 .chat em{font-style:normal}
 .chat i{position:absolute;left:calc(50% - .2em);top:calc(50% - .2em);width:.4em;height:.4em;border-radius:50%;background:var(--ink-3);opacity:0}
 .chat i:nth-child(1){margin-left:-.7em}.chat i:nth-child(3){margin-left:.7em}
-.chart{position:absolute;left:33%;width:34%;top:7cqw;padding:2.4cqw 0;display:grid;justify-items:center;background:#fff;border-radius:2px;box-shadow:0 1cqw 3cqw rgba(62,40,18,.24);color:var(--ink)}
-.chart b{font:600 13cqw/1 var(--font-display)}.chart b+b{font-size:6.4cqw;margin-top:1cqw}.chart b+b+b{font-size:4.2cqw;margin-top:1.6cqw}
+/* Paso 2: el foróptero del consultorio. Los diales son círculos aplastados con scaleX para girar en la perspectiva de la foto */
+.ph{--w:63cqw;position:absolute;left:32%;width:var(--w);aspect-ratio:504/1411;bottom:calc(var(--base) - 3cqw)}
+.ph>img{position:absolute;inset:0;width:100%;height:100%}
+.dial{position:absolute;left:6.39%;top:84.33%;width:21.39%;aspect-ratio:1;transform:translate(-50%,-50%) scaleX(.506)}
+.dial+.dial{left:49.03%;top:83.58%;width:23.61%;transform:translate(-50%,-50%) scaleX(.565)}
+.dial img{display:block;width:100%;height:100%}
+.ph .eyes{transform:translate(calc(var(--lx,0px) * .3),calc(var(--ly,0px) * .5))}
+.ph .eyes i{left:6.1%;top:84.4%;width:calc(var(--w) * .042);height:calc(var(--w) * .078);margin:calc(var(--w) * -.039) 0 0 calc(var(--w) * -.021)}
+.ph .eyes i+i{left:49.6%;top:83.7%;width:calc(var(--w) * .048);height:calc(var(--w) * .088);margin:calc(var(--w) * -.044) 0 0 calc(var(--w) * -.024)}
+.p2 .sh{left:38%;width:46%;bottom:calc(var(--base) - 8cqw)}
+.chart{position:absolute;left:5%;width:29%;top:9cqw;padding:2.4cqw 0;display:grid;justify-items:center;background:#fff;border-radius:2px;box-shadow:0 1cqw 3cqw rgba(62,40,18,.24);color:var(--ink)}
+.chart b{font:600 11.5cqw/1 var(--font-display)}.chart b+b{font-size:6.4cqw;margin-top:1cqw}.chart b+b+b{font-size:4.2cqw;margin-top:1.6cqw}
 .glint{position:absolute;left:11.5%;top:14%;width:29%;height:74%;border-radius:45%;overflow:hidden}.glint+.glint{left:59.5%}
 .glint::after{content:"";position:absolute;inset:-20% 0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:translateX(-160%) skewX(-18deg)}
 @media(max-width:1000px){
@@ -318,17 +328,18 @@ nav.open .menu-btn .x{display:block}nav.open .menu-btn .bars{display:none}
  .steps .scene{border-radius:0!important}
  .g{width:66%;left:17%}.sh{left:19%;width:62%}
  .chat{inset:4.5cqw 5cqw auto;grid-template-columns:auto auto;justify-content:space-between;align-items:start}.chat>span{order:2}.chat>span+span{order:1;margin-top:5cqw}
- .chart{top:3.5cqw;width:25%;left:37.5%;padding:1.4cqw 0}.chart b{font-size:8.6cqw}.chart b+b{font-size:4.4cqw;margin-top:.4cqw}.chart b+b+b{font-size:3cqw;margin-top:.6cqw}
+ .ph{--w:46cqw;left:40%;bottom:6cqw}.p2 .sh{left:44%;width:34%;bottom:2.5cqw}
+ .chart{top:7cqw;width:23%;left:14%;padding:1.6cqw 0}.chart b{font-size:8.6cqw}.chart b+b{font-size:4.4cqw;margin-top:.4cqw}.chart b+b+b{font-size:3cqw;margin-top:.6cqw}
 }
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr);gap:var(--s-7)}.scene{margin:0 calc(var(--gutter) * -1)}.steps .t{padding:var(--s-4) 0 0}}
 /* Sin JavaScript o con "reducir movimiento" se ve el cuadro final. .act prepara el primer cuadro; .play lo pone en marcha */
 @media(prefers-reduced-motion:no-preference){
- .act :is(.g,.g img,.sh,.eyes i,.chat>span,.chat i,.chat em,.chart b,.glint::after){animation:none var(--dur) both paused}
- .act .play :is(.g,.g img,.sh,.eyes i,.chat>span,.chat i,.chat em,.chart b,.glint::after){animation-play-state:running}
+ .act :is(.g,.g img,.sh,.eyes i,.ph,.dial img,.chat>span,.chat i,.chat em,.chart b,.glint::after){animation:none var(--dur) both paused}
+ .act .play :is(.g,.g img,.sh,.eyes i,.ph,.dial img,.chat>span,.chat i,.chat em,.chart b,.glint::after){animation-play-state:running}
  .act .off *{animation:none!important}
  .act .p1 .g{animation-name:p1-g}.act .p1 .sh{animation-name:p1-sh}.act .p1 .eyes i{animation-name:p1-e}
  .act .p1 .chat>span:first-child{animation-name:p1-a}.act .p1 .chat>span+span{animation-name:p1-b}.act .p1 .chat i{animation-name:p1-d}.act .p1 .chat em{animation-name:p1-em}
- .act .p2 .g{animation-name:p2-g}.act .p2 .eyes i{animation-name:p2-e}.act .p2 .chart b{animation-name:p2-c}.act .p2 .chart b+b{animation-name:p2-c2}
+ .act .p2 .ph{animation-name:p2-ph}.act .p2 .sh{animation-name:p2-sh}.act .p2 .dial img{animation-name:p2-d}.act .p2 .dial+.dial img{animation-name:p2-d2}.act .p2 .eyes i{animation-name:p2-e}.act .p2 .chart b{animation-name:p2-c}
  .act .p3 .g{animation-name:p3-g}.act .p3 .sh{animation-name:p3-sh}.act .p3 .eyes i{animation-name:p3-e}
  .act .p3 .g img:nth-of-type(1){animation-name:p3-1}.act .p3 .g img:nth-of-type(2){animation-name:p3-2}.act .p3 .g img:nth-of-type(3){animation-name:p3-3}
  .act .p4 .g{animation-name:p4-g}.act .p4 .sh{animation-name:p4-sh}.act .p4 .eyes i{animation-name:p4-e}.act .p4 .glint::after{animation-name:p4-l}
@@ -342,10 +353,13 @@ nav.open .menu-btn .x{display:block}nav.open .menu-btn .bars{display:none}
 @keyframes p1-g{0%,70%{transform:none;animation-timing-function:ease-in}74%{transform:scale(1.03,.93);animation-timing-function:var(--ease-out)}83%{transform:translateY(-20%) scale(.99,1.03);animation-timing-function:ease-in}91%{transform:scale(1.03,.94);animation-timing-function:var(--ease-out)}to{transform:none}}
 @keyframes p1-sh{0%,74%{opacity:1;transform:none;animation-timing-function:var(--ease-out)}83%{opacity:.45;transform:scaleX(.8);animation-timing-function:ease-in}91%,to{opacity:1;transform:none}}
 /* 2. Entrecierra los ojos hasta que las letras quedan nítidas */
-@keyframes p2-c{0%,30%{filter:blur(1.8cqw);opacity:.75}66%,to{filter:blur(0);opacity:1}}
-@keyframes p2-c2{0%,38%{filter:blur(1.4cqw);opacity:.75}74%,to{filter:blur(0);opacity:1}}
-@keyframes p2-e{0%,8%{transform:none}16%{transform:translateY(-24%)}24%{transform:translateY(-14%) scale(1.12,.3)}44%{transform:translate(-14%,-14%) scale(1.12,.26)}60%{transform:translate(14%,-14%) scale(1.12,.3)}70%{transform:translateY(-26%) scale(1.22)}80%{transform:translateY(-24%)}86%{transform:translateY(-24%) scaleY(.08)}91%{transform:translateY(-24%)}to{transform:none}}
-@keyframes p2-g{0%,14%{transform:none;animation-timing-function:var(--ease-in-out)}30%,58%{transform:translateY(-3%) rotate(-3deg);animation-timing-function:var(--ease-out)}72%{transform:translateY(-9%)}84%,to{transform:none}}
+@keyframes p2-ph{0%,4%{transform:translateY(-34cqw);animation-timing-function:var(--ease-in-out)}25%{transform:translateY(1.4cqw);animation-timing-function:ease-out}31%,to{transform:none}}
+@keyframes p2-sh{0%,8%{opacity:0;transform:scaleX(.7)}27%,to{opacity:1;transform:none}}
+/* cada giro de dial es un cambio de lente, y con cada uno la cartilla queda más nítida */
+@keyframes p2-d{0%,34%{transform:rotate(-150deg)}39%,52%{transform:rotate(-75deg)}57%,to{transform:none}}
+@keyframes p2-d2{0%,43%{transform:rotate(150deg)}48%,61%{transform:rotate(75deg)}66%,to{transform:none}}
+@keyframes p2-c{0%,35%{filter:blur(2cqw);opacity:.7}39%,44%{filter:blur(1.4cqw);opacity:.78}48%,53%{filter:blur(.9cqw);opacity:.86}57%,62%{filter:blur(.45cqw);opacity:.94}66%,to{filter:blur(0);opacity:1}}
+@keyframes p2-e{0%,27%{transform:scale(1.1,.1)}31%{transform:none}35%,60%{transform:translate(-10%,-6%) scale(1.06,.5)}66%{transform:translate(-6%,-4%) scale(1.14,1.1)}76%{transform:none}80%{transform:scaleY(.08)}84%,to{transform:none}}
 /* 3. Dos saltos; en cada uno cambia de montura */
 @keyframes p3-g{0%,8%{transform:none;animation-timing-function:ease-in}13%{transform:scale(1.04,.9);animation-timing-function:var(--ease-out)}26%{transform:translateY(-58%) rotate(-4deg);animation-timing-function:ease-in}38%{transform:scale(1.04,.91);animation-timing-function:var(--ease-out)}45%,52%{transform:none;animation-timing-function:ease-in}57%{transform:scale(1.04,.9);animation-timing-function:var(--ease-out)}70%{transform:translateY(-58%) rotate(4deg);animation-timing-function:ease-in}82%{transform:scale(1.04,.91);animation-timing-function:var(--ease-out)}90%,to{transform:none}}
 @keyframes p3-sh{0%,13%{opacity:1;transform:none;animation-timing-function:var(--ease-out)}26%{opacity:.25;transform:scaleX(.62);animation-timing-function:ease-in}38%,57%{opacity:1;transform:none;animation-timing-function:var(--ease-out)}70%{opacity:.25;transform:scaleX(.62);animation-timing-function:ease-in}82%,to{opacity:1;transform:none}}
@@ -529,7 +543,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--o
     <h2 class="h">Contigo hasta el último ajuste.</h2>
     <ol class="steps">
       <li class="p1"><div class="scene" aria-hidden="true"><div class="chat"><span>Hola, quiero una cita</span><span><i></i><i></i><i></i><em>¡Listo!</em></span></div><span class="sh"></span><div class="g"><img src="img/pasos/negro.webp" alt="" width="660" height="230" loading="lazy" decoding="async"><span class="eyes"><i></i><i></i></span></div></div><div class="t"><b>Agenda tu cita</b><span>Escríbenos por WhatsApp y acordamos el día y la hora.</span></div></li>
-      <li class="p2"><div class="scene" aria-hidden="true"><div class="chart"><b>E</b><b>F P</b><b>T O Z</b></div><span class="sh"></span><div class="g"><img src="img/pasos/negro.webp" alt="" width="660" height="230" loading="lazy" decoding="async"><span class="eyes"><i></i><i></i></span></div></div><div class="t"><b>Examen visual</b><span>Evaluamos tu visión y la salud de tus ojos.</span></div></li>
+      <li class="p2"><div class="scene" aria-hidden="true"><div class="chart"><b>E</b><b>F P</b><b>T O Z</b></div><span class="sh"></span><div class="ph"><img src="img/pasos/foroptero.webp" alt="" width="504" height="1411" loading="lazy" decoding="async"><span class="dial"><img src="img/pasos/dial-izq.webp" alt="" width="176" height="176" loading="lazy" decoding="async"></span><span class="dial"><img src="img/pasos/dial-der.webp" alt="" width="176" height="176" loading="lazy" decoding="async"></span><span class="eyes"><i></i><i></i></span></div></div><div class="t"><b>Examen visual</b><span>Evaluamos tu visión y la salud de tus ojos.</span></div></li>
       <li class="p3"><div class="scene" aria-hidden="true"><span class="sh"></span><div class="g"><img src="img/pasos/negro.webp" alt="" width="660" height="230" loading="lazy" decoding="async"><img src="img/pasos/havana.webp" alt="" width="660" height="230" loading="lazy" decoding="async"><img src="img/pasos/miel.webp" alt="" width="660" height="230" loading="lazy" decoding="async"><span class="eyes"><i></i><i></i></span></div></div><div class="t"><b>Elige tu montura</b><span>Te asesoramos para encontrar la que va contigo.</span></div></li>
       <li class="p4"><div class="scene" aria-hidden="true"><span class="sh"></span><div class="g"><img src="img/pasos/miel.webp" alt="" width="660" height="230" loading="lazy" decoding="async"><span class="eyes"><i></i><i></i></span><span class="glint"></span><span class="glint"></span></div></div><div class="t"><b>Estrena tus gafas</b><span>Las ajustamos para que queden perfectas.</span></div></li>
     </ol>
@@ -622,7 +636,7 @@ if(reel){
   const names=reel.dataset.names.split('|'),cap=reel.querySelector('.reel-cap'),pauseBtn=reel.querySelector('.reel-pause');
   const track=reel.querySelector('.reel-track');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur=0,userPaused=reduce,hover=false,focus=false,visible=false;
+  let cur=0,userPaused=reduce,focus=false,visible=false;
   const pad=n=>String(n).padStart(2,'0');
   const go=n=>{
     n=(n+slides.length)%slides.length;if(n===cur)return;
@@ -639,7 +653,7 @@ if(reel){
   const next=()=>{const n=cur+1,img=slides[n%slides.length].querySelector('img');img.loading='eager';img.decode().catch(()=>{}).then(()=>{if(cur===n-1&&!userPaused)go(n)})};
   const pick=n=>{userPaused=true;go(n);sync()};
   const sync=()=>{
-    reel.classList.toggle('is-paused',userPaused||hover||focus||!visible||document.hidden);
+    reel.classList.toggle('is-paused',userPaused||focus||!visible||document.hidden);
     reel.classList.toggle('is-held',userPaused);
     pauseBtn.setAttribute('aria-label',userPaused?'Reproducir carrusel':'Pausar carrusel');
     cap.setAttribute('aria-live',userPaused?'polite':'off');
@@ -649,10 +663,6 @@ if(reel){
     d.querySelector('i').addEventListener('animationend',()=>{if(i===cur&&!userPaused)next()});
   });
   pauseBtn.addEventListener('click',()=>{userPaused=!userPaused;sync()});
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-    track.addEventListener('pointerenter',()=>{hover=true;sync()});
-    track.addEventListener('pointerleave',()=>{hover=false;sync()});
-  }
   reel.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible');sync()});
   reel.addEventListener('focusout',e=>{if(!reel.contains(e.relatedTarget)){focus=false;sync()}});
   reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pick(cur+1);else if(e.key==='ArrowLeft')pick(cur-1)});

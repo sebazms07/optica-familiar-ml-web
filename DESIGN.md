@@ -39,14 +39,15 @@ El verde de WhatsApp solo se usa en el botón flotante y en el globo de chat del
 
 - Seis fotos de la misma escena; cambia cada 2,6 s con fundido de 420 ms.
 - El selector son muestras del material. El aro de la activa marca el tiempo.
-- Elegir una montura, deslizar o usar las flechas detiene el avance automático. También hay botón de pausa.
+- Elegir una montura, deslizar o usar las flechas detiene el avance automático. También hay botón de pausa. El puntero encima no lo detiene.
 
 ## Pasos
 
 - Monturas de la colección con ojos representan cada paso, siempre sobre el mismo estante.
 - Cada escena dura 3,2 s, se ve una vez al aparecer y se repite con el mouse o al tocarla.
 - Con «reducir movimiento» o sin JavaScript queda el cuadro final.
-- Recursos en `img/pasos/`; se regeneran con `docs/herramientas/pasos-recursos.py`.
+- El paso 2 usa el foróptero real del consultorio, recortado de `img/consultorio`: baja, gira sus diales y con cada cambio de lente la cartilla se ve más nítida. El examen nunca se representa con gafas puestas.
+- Recursos en `img/pasos/`; se regeneran con `docs/herramientas/pasos-recursos.py` y `foroptero-recursos.py`.
 
 ## Reglas
 
