@@ -39,13 +39,14 @@ El verde de WhatsApp solo se usa en el botón flotante y en el globo de chat del
 
 - Seis fotos de la misma escena; cambia cada 2,6 s con fundido de 420 ms.
 - El selector son muestras del material. El aro de la activa marca el tiempo.
-- Elegir una montura, deslizar o usar las flechas detiene el avance automático. También hay botón de pausa.
+- Elegir una montura, deslizar o usar las flechas detiene el avance automático. También hay botón de pausa. El puntero encima no lo detiene.
 
 ## Pasos
 
 - Monturas de la colección con ojos representan cada paso, siempre sobre el mismo estante.
 - Cada escena dura 3,2 s, se ve una vez al aparecer y se repite con el mouse o al tocarla.
 - Con «reducir movimiento» o sin JavaScript queda el cuadro final.
+- El paso 2 cuenta el antes y el después: los ojos solos, abiertos y de frente, con la escena y la cartilla borrosas; baja un foróptero dibujado (SVG dentro de `index.html`), giran sus discos de lentes, entran las lentes cruzadas y todo queda nítido. Los ojos caen en el mismo sitio que en las gafas. El examen nunca se representa con gafas puestas ni con la foto recortada del equipo: no combinaba.
 - Recursos en `img/pasos/`; se regeneran con `docs/herramientas/pasos-recursos.py`.
 
 ## Reglas
@@ -53,4 +54,4 @@ El verde de WhatsApp solo se usa en el botón flotante y en el globo de chat del
 - Objetivos táctiles de 44 px (40 px en el selector a 320 px de ancho), foco visible coral y contraste mínimo WCAG AA.
 - Hover solo bajo `@media (hover:hover) and (pointer:fine)`.
 - Nada de contenido funcional escondido detrás de una animación.
-- Nada de ilustraciones: los personajes y los fondos salen de fotos.
+- Nada de ilustraciones sueltas: los personajes y los fondos salen de fotos. La única excepción es el foróptero del paso 2, dibujado con volumen y luz para que combine con las monturas.
