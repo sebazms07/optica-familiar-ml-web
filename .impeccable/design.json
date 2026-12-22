@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T21:00:00",
+  "generatedAt": "2026-12-22T00:46:00",
   "title": "Design System: Óptica Familiar ML",
-  "northStar": "La óptica del barrio, con luz de mañana",
+  "northStar": "Ver con claridad: la tienda real se enfoca a través de unas gafas",
   "theme": "light-only",
   "extensions": {
     "colorMeta": {
@@ -12,42 +12,34 @@
         "canonical": "#c4502f",
         "hover": "#a9431f",
         "text": "#a8401f",
-        "soft": "#f7e3da",
         "signal": "#ea7054"
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Azul tinta",
-        "canonical": "#16283d",
+        "displayName": "Tinta",
+        "canonical": "#0f1a28",
         "tonalRamp": [
-          "#16283d",
-          "#3f4a57",
-          "#5d6570",
-          "#9c917f",
-          "#e3d9c9"
+          "#0f1a28",
+          "#3b4756",
+          "#5a6573",
+          "#87919d",
+          "#d5dbe1"
         ]
-      },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Papel cálido",
-        "canonical": "#faf6ef",
-        "variants": {
-          "paper-2": "#f2ebdf",
-          "card": "#fffdf9",
-          "sand": "#ebe3d6"
-        }
-      },
-      "navy": {
-        "role": "secondary",
-        "displayName": "Azul de confianza",
-        "canonical": "#14263d",
-        "onText": "#d6dde6",
-        "onAccent": "#f5a28c"
       },
       "whatsapp": {
         "role": "tertiary",
         "displayName": "Verde WhatsApp",
         "canonical": "#25d366"
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Gris frío",
+        "canonical": "#eef1f4"
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Lienzo",
+        "canonical": "#ffffff"
       }
     },
     "typographyMeta": {
@@ -58,53 +50,46 @@
         "fallbackSizeAdjust": "98.4% Arial"
       },
       "display": {
-        "family": "Fraunces",
-        "file": "fonts/fraunces-latin.woff2",
-        "weights": "300-700",
-        "axes": "opsz 9-144",
-        "fallbackSizeAdjust": "87% Georgia"
-      },
-      "eyebrow": {
-        "displayName": "Titulillo",
-        "purpose": "Texto aprobado sobre títulos; 16px/700 coral. Pendiente decidir si se conserva."
+        "family": "Mona Sans",
+        "file": "fonts/mona-sans-latin.woff2",
+        "weights": "300-600",
+        "axes": "wdth fijo en 112",
+        "fallbackSizeAdjust": "109% Arial"
       }
     },
     "components": [
       "btn.pri",
-      "btn.ghost",
+      "btn.line",
       "nav + menú móvil",
-      "hero",
+      "hero (shader)",
       "statement",
-      "split",
-      "tile",
+      "reel + muestras",
       "brands",
+      "exam",
+      "offer",
       "health",
-      "steps",
+      "steps (escenas)",
       "card + field",
-      "contact",
-      "where/visit",
+      "where",
       "footer",
       "wa-float"
     ],
     "motion": {
       "ease-out": "cubic-bezier(0.23,1,0.32,1)",
       "ease-in-out": "cubic-bezier(0.77,0,0.175,1)",
-      "ease-drawer": "cubic-bezier(0.32,0.72,0,1)",
       "durations": {
         "press": "160ms",
         "fast": "200ms",
-        "base": "300ms",
-        "reveal": "800ms"
+        "reel": "2600ms",
+        "step": "3200ms"
       }
     },
     "breakpoints": {
-      "nav-collapse": "860px",
-      "hero-stack": "1199px",
-      "split-stack": "860px",
+      "steps-2col": "1000px",
+      "stack": "860px",
       "book-stack": "900px",
-      "tiles-stack": "860px",
-      "brands-3": "900px",
-      "brands-2": "520px",
+      "hero-mobile": "760px",
+      "steps-1col": "560px",
       "nav-compact": "480px",
       "nav-tight": "360px"
     }
