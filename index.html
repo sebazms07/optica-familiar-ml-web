@@ -308,6 +308,10 @@ nav.open .menu-btn .x{display:block}nav.open .menu-btn .bars{display:none}
 .chat em{font-style:normal}
 .chat i{position:absolute;left:calc(50% - .2em);top:calc(50% - .2em);width:.4em;height:.4em;border-radius:50%;background:var(--ink-3);opacity:0}
 .chat i:nth-child(1){margin-left:-.7em}.chat i:nth-child(3){margin-left:.7em}
+/* Pestañas: tres trazos cortos en el borde de afuera de cada ojo */
+.eyes i::before{content:"";position:absolute;inset:-25%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-25 -32.8 150 197' preserveAspectRatio='none' fill='none' stroke='%230f1a28' stroke-width='6.5' stroke-linecap='round'%3E%3Cpath d='M6 43Q-9 41-18 28M17 22Q4 14-3-3M33 8Q23-4 21-21'/%3E%3C/svg%3E") 0 0/100% 100%}
+.eyes i+i::before{transform:scaleX(-1)}
+.p4 .eyes i::before{inset:-3.7cqw -3.7cqw 0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 124 70' preserveAspectRatio='none' fill='none' stroke='%230f1a28' stroke-width='4.4' stroke-linecap='round'%3E%3Cpath d='M6 30Q-6 28-13 19M16 14Q5 8 0-5M29 5Q21-4 20-17'/%3E%3C/svg%3E")}
 /* Paso 1: los ojos solos; las gafas llegan en el paso 3 */
 .steps .p1 .sh{left:27%;width:46%;height:4cqw}
 /* Paso 2: foróptero dibujado de frente; los ojos caen en el mismo sitio que en las gafas de los otros pasos */
