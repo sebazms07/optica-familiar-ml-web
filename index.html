@@ -280,7 +280,7 @@ nav.open .menu-btn .x{display:block}nav.open .menu-btn .bars{display:none}
 .steps .t b{font-size:1.1875rem;margin-bottom:var(--s-1)}
 .steps .t span{line-height:1.5}
 /* La escena: un solo estante continuo. --base es la altura donde se apoyan las gafas */
-.scene{--base:23%;position:relative;overflow:hidden;aspect-ratio:1/1.08;container-type:inline-size;background:#d9cfbf url(img/pasos/estante.webp) 0 100%/200% auto}
+.scene{--base:23%;position:relative;overflow:hidden;height:calc((min(100vw,var(--container)) - 2 * var(--gutter)) * .27);container-type:inline-size;background:#d9cfbf url(img/pasos/estante.webp) 0 100%/200% auto}
 .steps li:nth-child(even) .scene{background-position-x:100%}
 .steps li:first-child .scene{border-radius:var(--r-img) 0 0 var(--r-img)}.steps li:last-child .scene{border-radius:0 var(--r-img) var(--r-img) 0}
 .g{position:absolute;left:12%;width:76%;aspect-ratio:660/230;bottom:calc(var(--base) - 1cqw);transform-origin:50% 96%}
@@ -303,7 +303,7 @@ nav.open .menu-btn .x{display:block}nav.open .menu-btn .bars{display:none}
 .glint::after{content:"";position:absolute;inset:-20% 0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:translateX(-160%) skewX(-18deg)}
 @media(max-width:1000px){
  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-7) 0}
- .scene{--base:24%;aspect-ratio:3/2;background-size:200% auto;background-position-y:85%}
+ .scene{--base:24%;height:auto;aspect-ratio:3/2;background-size:200% auto;background-position-y:85%}
  .steps .scene{border-radius:0!important}
  .g{width:66%;left:17%}.sh{left:19%;width:62%}
  .chat{inset:4.5cqw 5cqw auto;grid-template-columns:auto auto;justify-content:space-between;align-items:start}.chat>span{order:2}.chat>span+span{order:1;margin-top:5cqw}
