@@ -10,3 +10,4 @@ Si se aprueba, reemplaza a la dirección «luz de mañana» descrita en `DESIGN.
 - **Tipografía:** Mona Sans en titulares; Atkinson Hyperlegible Next sigue en el texto.
 - **Textos:** se conservan. Se quitan los titulillos, «Conocer más», el pie de foto del consultorio y los datos de contacto que aparecían dos veces.
 - **Recursos:** `docs/herramientas/portada-recursos.py` los regenera desde las fotos originales.
+- **Pasos:** cuatro monturas de la colección, con ojos, representan cada paso sobre un mismo estante (`img/pasos/`, `docs/herramientas/pasos-recursos.py`). Cada escena dura 3,2 s, se ve una vez al aparecer y se repite al pasar el mouse o tocarla. Los ojos siguen el cursor. Con «reducir movimiento» queda el cuadro final. Reemplaza a la foto `ajuste`.
