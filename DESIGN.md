@@ -46,7 +46,7 @@ El verde de WhatsApp solo se usa en el botón flotante y en el globo de chat del
 - Monturas de la colección con ojos representan cada paso, siempre sobre el mismo estante.
 - Cada escena dura 3,2 s, se ve una vez al aparecer y se repite con el mouse o al tocarla.
 - Con «reducir movimiento» o sin JavaScript queda el cuadro final.
-- El paso 2 usa un foróptero dibujado de frente (SVG dentro de `index.html`), con el negro de las monturas y los ojos en el mismo sitio. Baja, gira sus diales y con cada cambio de lente la cartilla se ve más nítida. El examen nunca se representa con gafas puestas, ni con la foto recortada del equipo: no combinaba con las otras escenas.
+- El paso 2 cuenta el antes y el después: los ojos solos, abiertos y de frente, con la escena y la cartilla borrosas; baja un foróptero dibujado (SVG dentro de `index.html`), giran sus discos de lentes, entran las lentes cruzadas y todo queda nítido. Los ojos caen en el mismo sitio que en las gafas. El examen nunca se representa con gafas puestas ni con la foto recortada del equipo: no combinaba.
 - Recursos en `img/pasos/`; se regeneran con `docs/herramientas/pasos-recursos.py`.
 
 ## Reglas
