@@ -44,8 +44,10 @@ El verde de WhatsApp solo se usa en el botón flotante y en el globo de chat del
 ## Pasos
 
 - Monturas de la colección con ojos representan cada paso, siempre sobre el mismo estante.
-- Cada escena dura 3,2 s, se ve una vez al aparecer y se repite con el mouse o al tocarla.
+- Cada escena dura 3,2 s (la 2, 6,4 s: el aparato baja despacio, en unos 2 s), se ve una vez al aparecer y se repite con el mouse o al tocarla.
+- En los pasos 3 y 4 los ojos hablan en globos blancos: «¿Cuál montura escojo?», «¡Qué bien veo!» y «¡Y qué bien me veo!».
 - Con «reducir movimiento» o sin JavaScript queda el cuadro final.
+- Los ojos llevan tres pestañas cortas en el borde de afuera y cejas finas que cuentan la emoción: atentas, preocupadas al ver borroso, curiosas al probar y contentas al final. Con gafas, las cejas van por encima del aro.
 - En el paso 1 los ojos van sin gafas: las gafas llegan en el paso 3, después del examen.
 - El paso 2 cuenta el antes y el después: los ojos solos, abiertos y de frente, con la escena y la cartilla borrosas; baja un foróptero dibujado (SVG dentro de `index.html`), giran sus discos de lentes, entran las lentes cruzadas y todo queda nítido. Los ojos caen en el mismo sitio que en las gafas. El examen nunca se representa con gafas puestas ni con la foto recortada del equipo: no combinaba.
 - Recursos en `img/pasos/`; se regeneran con `docs/herramientas/pasos-recursos.py`.
