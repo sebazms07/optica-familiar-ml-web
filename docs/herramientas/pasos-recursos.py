@@ -51,3 +51,15 @@ def cut(i,name):
     Image.fromarray(np.dstack([rgb,(al*255)]).astype(np.uint8),'RGBA').resize((W//2,H//2),Image.LANCZOS).save(O+name+'.webp',quality=88)
 BOT=441
 for i,n in ((1,'negro'),(2,'havana'),(6,'miel')):cut(i,n)
+# muestras de carey para el selector: el tramo del aro superior con más veta
+def veta(i,name):
+    im=Image.open(O+name+'.webp');a=np.asarray(im).astype(float);best=(0,)
+    for y in range(6,40):
+        for x in range(120,540,2):
+            p=a[y:y+9,x:x+9]
+            if p[...,3].min()<235:continue
+            v=p[...,:3].std((0,1)).sum()+.25*p[...,0].mean()
+            if v>best[0]:best=(v,x,y)
+    _,x,y=best;X,Y=X0+2*x,Y0+2*y
+    Image.fromarray(A[i-1][Y:Y+18,X:X+18]).resize((96,96),Image.LANCZOS).save(O+'veta-'+name+'.webp',quality=88)
+for i,n in ((2,'havana'),(6,'miel')):veta(i,n)

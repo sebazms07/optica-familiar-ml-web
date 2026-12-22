@@ -136,7 +136,7 @@ nav .wrap{display:flex;align-items:center;gap:var(--s-2) var(--s-6);min-height:4
 .brand{display:flex;align-items:center;min-height:2.75rem;gap:var(--s-3);color:inherit;font:500 1.125rem/1.1 var(--font-display);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
 .brand svg{width:2.125rem;height:1rem;flex-shrink:0}
 nav ul{display:flex;gap:var(--s-2);list-style:none;margin:0 0 0 auto;padding:0}
-nav ul a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 var(--s-3);color:inherit;font-size:var(--fs-small);font-weight:500;text-decoration:none}
+nav ul a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 var(--s-3);color:inherit;font-size:var(--fs-small);font-weight:500;text-decoration:none;white-space:nowrap}
 nav .btn{white-space:nowrap;min-height:2.75rem;padding:0 1.25rem;font-size:var(--fs-small)}
 nav.over{color:var(--on-dark);background:transparent;box-shadow:none}
 @media(hover:hover) and (pointer:fine){nav ul a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}}
@@ -144,6 +144,7 @@ nav.over{color:var(--on-dark);background:transparent;box-shadow:none}
 .menu-btn svg{width:1.5rem;height:1.5rem}
 .menu-btn .x{display:none}
 nav.open .menu-btn .x{display:block}nav.open .menu-btn .bars{display:none}
+@media(min-width:861px) and (max-width:1000px){nav .wrap{column-gap:var(--s-4)}nav ul{gap:0}nav ul a{padding:0 .5rem}}
 @media(max-width:860px){
  nav .wrap{gap:var(--s-3);min-height:4rem}
  nav .btn{margin-left:auto}
@@ -189,37 +190,47 @@ nav.open .menu-btn .x{display:block}nav.open .menu-btn .bars{display:none}
 }
 
 /* ============ Colección: una misma escena, seis monturas ============ */
-.reel{--reel-t:6s;position:relative;background:#d6cfc3}
+.reel{--reel-t:2.6s;position:relative;background:#d6cfc3}
 .reel-head{position:absolute;z-index:2;inset:clamp(4rem,11svh,8rem) 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-5) var(--s-8);flex-wrap:wrap}
 .reel-head .lead{max-width:24rem;color:#2c3642;padding-top:.4rem}
 .reel-track{position:relative;height:min(100svh,62vw);min-height:40rem;overflow:hidden;touch-action:pan-y}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 700ms var(--ease-in-out)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 420ms var(--ease-in-out)}
 .slide.is-on{opacity:1;z-index:1}
 .slide img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.reel-ui{position:absolute;z-index:2;inset:auto 0 0;display:flex;align-items:flex-end;gap:var(--s-5);padding-bottom:var(--s-5);padding-right:max(6rem,var(--gutter))}
-.reel-cap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.reel-dots{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-4)}
-.reel-dot{min-height:3.25rem;display:flex;flex-direction:column;gap:var(--s-3);background:none;border:0;padding:var(--s-2) 0;cursor:pointer;text-align:left;color:var(--ink);font:500 1rem/1.25 var(--font-text)}
-.reel-dot[aria-current]{font-weight:700}
-.reel-dot i{display:block;width:100%;height:2px;background:rgba(15,26,40,.35);position:relative;overflow:hidden}
-.reel-dot i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
-.reel-dot[aria-current] i::after{animation:reel-fill var(--reel-t) linear forwards}
-@keyframes reel-fill{to{transform:scaleX(1)}}
-.reel-pause{order:-1;flex-shrink:0;width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:50%;border:0;background:var(--white);color:var(--ink);cursor:pointer}
+/* Selector: el nombre y una muestra del material de cada montura. El aro de la activa marca el tiempo */
+.reel-ui{position:absolute;z-index:2;left:50%;bottom:var(--s-5);transform:translateX(-50%);display:flex;align-items:center;width:auto;max-width:none;margin:0;padding:.25rem .5rem .25rem 1.75rem;border-radius:var(--r-pill);background:var(--white);box-shadow:0 8px 24px rgba(62,40,18,.16)}
+.reel-cap{min-width:13rem;color:var(--ink)}
+.reel-n{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.reel-name{font:400 1.25rem/1.2 var(--font-display);letter-spacing:-.02em;white-space:nowrap}
+.reel-dots{display:flex}
+.reel-dot{width:2.75rem;height:2.75rem;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}
+.reel-dot i{position:relative;width:1.5rem;height:1.5rem;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(15,26,40,.16);transition:transform var(--dur-fast) var(--ease-out)}
+.reel-dot:nth-child(1) i{background:radial-gradient(circle at 34% 28%,#55585c,#1b1c1e 62%)}
+.reel-dot:nth-child(2) i{background:url(img/pasos/veta-havana.webp) center/cover}
+.reel-dot:nth-child(3) i{background:linear-gradient(135deg,#fff 18%,#dfe3e4 46%,#f8f9f9 58%,#cfd5d7)}
+.reel-dot:nth-child(4) i{background:linear-gradient(135deg,#f0dcae,#c29a54 45%,#ecd49c 62%,#a67c38)}
+.reel-dot:nth-child(5) i{background:linear-gradient(135deg,#1b1c1e 50%,#d3ae69 50%)}
+.reel-dot:nth-child(6) i{background:url(img/pasos/veta-miel.webp) center/cover}
+@property --p{syntax:"<percentage>";inherits:false;initial-value:100%}
+.reel-dot i::after{content:"";position:absolute;inset:-.3125rem;border-radius:50%;opacity:0;background:conic-gradient(var(--ink) var(--p),rgba(15,26,40,.2) 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
+.reel-dot[aria-current] i::after{opacity:1;animation:reel-fill var(--reel-t) linear forwards}
+.reel.is-held .reel-dot[aria-current] i::after{animation:none}
+@keyframes reel-fill{from{--p:0%}to{--p:100%}}
+.reel-pause{flex-shrink:0;width:2.75rem;height:2.75rem;display:grid;place-items:center;border:0;background:none;color:var(--ink-3);cursor:pointer}
 .reel-pause path{fill:currentColor}.reel-pause .i-play,.reel.is-paused.is-held .reel-pause .i-pause{display:none}.reel.is-paused.is-held .reel-pause .i-play{display:inline}
 .reel.is-paused .reel-dot i::after{animation-play-state:paused}
-@media(hover:hover) and (pointer:fine){.reel-dot:hover i{background:rgba(15,26,40,.6)}}
+@media(hover:hover) and (pointer:fine){.reel-dot:not([aria-current]):hover i{transform:scale(1.14)}.reel-pause:hover{color:var(--ink)}}
 @media(max-width:860px){
  .reel{background:var(--mist)}
  .reel-head{position:static;display:block;padding-block:var(--section) var(--s-6)}
  .reel-head .lead{margin-top:var(--s-4);padding:0;color:var(--ink-2)}
  .reel-track{height:auto;min-height:0;aspect-ratio:1}
  .slide img{object-position:50% 50%}
- .reel-ui{position:static;padding-right:var(--gutter);padding-block:var(--s-5) var(--s-8);align-items:flex-start}
- .reel-pause{order:0}
- .reel-dots{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3) var(--s-5)}
+ .reel-ui{position:static;transform:none;flex-wrap:wrap;justify-content:center;padding:var(--s-5) var(--gutter) var(--s-8);background:none;box-shadow:none;border-radius:0}
+ .reel-cap{width:100%;min-width:0;text-align:center;margin-bottom:var(--s-2)}.reel-name{font-size:1.5rem}
+ .reel-dot,.reel-pause{width:min(2.75rem,calc((100vw - 2*var(--gutter))/7))}.reel-dot i{width:1.75rem;height:1.75rem}
 }
-@media(prefers-reduced-motion:reduce){.slide{transition-duration:200ms}.reel-dot[aria-current] i::after{animation:none;transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.slide{transition-duration:200ms}.reel-dot[aria-current] i::after{animation:none}}
 
 @media(min-width:861px){#coleccion{scroll-margin-top:-4.5rem}}
 
@@ -456,7 +467,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--o
   </div>
   <div class="wrap reel-ui">
     <p class="reel-cap" aria-live="off"><span class="reel-n">01 / 06</span> <span class="reel-name">Acetato negro mate</span></p>
-    <div class="reel-dots"><button type="button" class="reel-dot" aria-label="Montura 1: Acetato negro mate" aria-current="true"><i></i><span>Acetato negro mate</span></button><button type="button" class="reel-dot" aria-label="Montura 2: Carey havana"><i></i><span>Carey havana</span></button><button type="button" class="reel-dot" aria-label="Montura 3: Acetato cristal"><i></i><span>Acetato cristal</span></button><button type="button" class="reel-dot" aria-label="Montura 4: Metal dorado"><i></i><span>Metal dorado</span></button><button type="button" class="reel-dot" aria-label="Montura 5: Negro y dorado"><i></i><span>Negro y dorado</span></button><button type="button" class="reel-dot" aria-label="Montura 6: Carey miel"><i></i><span>Carey miel</span></button></div>
+    <div class="reel-dots"><button type="button" class="reel-dot" aria-label="Montura 1: Acetato negro mate" aria-current="true"><i></i></button><button type="button" class="reel-dot" aria-label="Montura 2: Carey havana"><i></i></button><button type="button" class="reel-dot" aria-label="Montura 3: Acetato cristal"><i></i></button><button type="button" class="reel-dot" aria-label="Montura 4: Metal dorado"><i></i></button><button type="button" class="reel-dot" aria-label="Montura 5: Negro y dorado"><i></i></button><button type="button" class="reel-dot" aria-label="Montura 6: Carey miel"><i></i></button></div>
     <button type="button" class="reel-pause" aria-label="Pausar carrusel"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M4.5 3h2.25v10H4.5zM9.25 3h2.25v10H9.25z"/><path class="i-play" d="M5 2.8v10.4L13.2 8z"/></svg></button>
   </div>
   </div>
@@ -617,13 +628,16 @@ if(reel){
     n=(n+slides.length)%slides.length;if(n===cur)return;
     const img=slides[cur].querySelector('img');
     img.style.transform=getComputedStyle(img).transform; // congela el acercamiento mientras se desvanece
-    setTimeout(()=>{img.style.transform=''},950);
+    setTimeout(()=>{img.style.transform=''},500);
     slides[cur].classList.remove('is-on');dots[cur].removeAttribute('aria-current');
     cur=n;slides[cur].classList.add('is-on');dots[cur].setAttribute('aria-current','true');
     cap.querySelector('.reel-n').textContent=pad(cur+1)+' / '+pad(slides.length);
     cap.querySelector('.reel-name').textContent=names[cur];
-    slides[(cur+1)%slides.length].querySelector('img').loading='eager';
+    for(const k of [1,2])slides[(cur+k)%slides.length].querySelector('img').loading='eager';
   };
+  // Avanza solo cuando la foto siguiente ya cargó
+  const next=()=>{const n=cur+1,img=slides[n%slides.length].querySelector('img');img.loading='eager';img.decode().catch(()=>{}).then(()=>{if(cur===n-1&&!userPaused)go(n)})};
+  const pick=n=>{userPaused=true;go(n);sync()};
   const sync=()=>{
     reel.classList.toggle('is-paused',userPaused||hover||focus||!visible||document.hidden);
     reel.classList.toggle('is-held',userPaused);
@@ -631,17 +645,17 @@ if(reel){
     cap.setAttribute('aria-live',userPaused?'polite':'off');
   };
   dots.forEach((d,i)=>{
-    d.addEventListener('click',()=>go(i));
-    d.querySelector('i').addEventListener('animationend',()=>{if(i===cur&&!userPaused)go(cur+1)});
+    d.addEventListener('click',()=>pick(i)); // elegir una montura detiene el avance automático
+    d.querySelector('i').addEventListener('animationend',()=>{if(i===cur&&!userPaused)next()});
   });
   pauseBtn.addEventListener('click',()=>{userPaused=!userPaused;sync()});
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     track.addEventListener('pointerenter',()=>{hover=true;sync()});
     track.addEventListener('pointerleave',()=>{hover=false;sync()});
   }
-  reel.addEventListener('focusin',()=>{focus=true;sync()});
+  reel.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible');sync()});
   reel.addEventListener('focusout',e=>{if(!reel.contains(e.relatedTarget)){focus=false;sync()}});
-  reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)});
+  reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pick(cur+1);else if(e.key==='ArrowLeft')pick(cur-1)});
   document.addEventListener('visibilitychange',sync);
   new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)slides[1].querySelector('img').loading='eager';sync()},{threshold:.35}).observe(reel);
   // Deslizar con el dedo
@@ -649,7 +663,7 @@ if(reel){
   track.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
   track.addEventListener('pointerup',e=>{
     if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
-    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1));
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))pick(cur+(dx<0?1:-1));
   });
   track.addEventListener('pointercancel',()=>{x0=null});
   sync();
