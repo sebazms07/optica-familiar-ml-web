@@ -45,6 +45,7 @@ El verde de WhatsApp solo se usa en el botón flotante y en el globo de chat del
 
 - Monturas de la colección con ojos representan cada paso, siempre sobre el mismo estante.
 - Cada escena dura 3,2 s, se ve una vez al aparecer y se repite con el mouse o al tocarla.
+- En los pasos 3 y 4 los ojos hablan en globos blancos: «¿Cuál montura escojo?», «¡Qué bien veo!» y «¡Y qué bien me veo!».
 - Con «reducir movimiento» o sin JavaScript queda el cuadro final.
 - Los ojos llevan tres pestañas cortas en el borde de afuera y cejas finas que cuentan la emoción: atentas, preocupadas al ver borroso, curiosas al probar y contentas al final. Con gafas, las cejas van por encima del aro.
 - En el paso 1 los ojos van sin gafas: las gafas llegan en el paso 3, después del examen.
