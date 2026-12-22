@@ -46,12 +46,12 @@ El verde de WhatsApp solo se usa en el botón flotante y en el globo de chat del
 - Monturas de la colección con ojos representan cada paso, siempre sobre el mismo estante.
 - Cada escena dura 3,2 s, se ve una vez al aparecer y se repite con el mouse o al tocarla.
 - Con «reducir movimiento» o sin JavaScript queda el cuadro final.
-- El paso 2 usa el foróptero real del consultorio, recortado de `img/consultorio`: baja, gira sus diales y con cada cambio de lente la cartilla se ve más nítida. El examen nunca se representa con gafas puestas.
-- Recursos en `img/pasos/`; se regeneran con `docs/herramientas/pasos-recursos.py` y `foroptero-recursos.py`.
+- El paso 2 usa un foróptero dibujado de frente (SVG dentro de `index.html`), con el negro de las monturas y los ojos en el mismo sitio. Baja, gira sus diales y con cada cambio de lente la cartilla se ve más nítida. El examen nunca se representa con gafas puestas, ni con la foto recortada del equipo: no combinaba con las otras escenas.
+- Recursos en `img/pasos/`; se regeneran con `docs/herramientas/pasos-recursos.py`.
 
 ## Reglas
 
 - Objetivos táctiles de 44 px (40 px en el selector a 320 px de ancho), foco visible coral y contraste mínimo WCAG AA.
 - Hover solo bajo `@media (hover:hover) and (pointer:fine)`.
 - Nada de contenido funcional escondido detrás de una animación.
-- Nada de ilustraciones: los personajes y los fondos salen de fotos.
+- Nada de ilustraciones sueltas: los personajes y los fondos salen de fotos. La única excepción es el foróptero del paso 2, dibujado con volumen y luz para que combine con las monturas.
